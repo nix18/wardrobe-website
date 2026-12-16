@@ -19,5 +19,6 @@
   "1.0.8": "Os resultados do Prova virtual mantêm a identidade facial do modelo através de mudanças de roupa, com menos patches, sombras e distorções.",
   "1.0.9": "Criação de pose restaurada a partir de fotos e processamento de face. A geração de imagens agora continua em segundo plano.",
   "2.0.0": "Lookbook Aquarela Camélia v2.0: Estilista de Looks IA (marque livremente as peças sugeridas para provar com IA), gatinha «Rongrong», modo Lookbook washi tape, cartas 3D e guia IA em 30 segundos.",
-  "2.0.1": "Refinamento Camélia v2.0.1: guia visual de IA em 30 s com link Zhipu corrigido, histórico de provador com busca e paginação, textos mais leves e subpáginas unificadas no tema Camélia."
+  "2.0.1": "Refinamento Camélia v2.0.1: guia visual de IA em 30 s com link Zhipu corrigido, histórico de provador com busca e paginação, textos mais leves e subpáginas unificadas no tema Camélia.",
+  "2.0.2": "Lookbook e Provador v2.0.2: correção do filtro de categorias no modo Lookbook e em looks multicategoria, classificação mais precisa e animação instantânea «Zás~» com aviso rápido de progresso ao iniciar uma prova."
 }

@@ -19,5 +19,6 @@
   "1.0.8": "Los resultados de Prueba virtual conservan la identidad facial del modelo a través de los cambios de traje, con menos parches, sombras y distorsiones.",
   "1.0.9": "Creación de pose restaurada de fotos y procesamiento facial. Generación de imágenes ahora continúa en el fondo.",
   "2.0.0": "Lookbook Acuarela Camelia v2.0: Estilista de Looks IA (selecciona libremente las prendas sugeridas para probar con IA), gatita «Rongrong», vista Cuaderno washi tape, cartas 3D y guía IA en 30 segundos.",
-  "2.0.1": "Pulido Camelia v2.0.1: guía visual de IA en 30 s con enlace de Zhipu corregido, historial de pruebas con búsqueda y paginación, textos más limpios y subpáginas unificadas al estilo Camelia."
+  "2.0.1": "Pulido Camelia v2.0.1: guía visual de IA en 30 s con enlace de Zhipu corregido, historial de pruebas con búsqueda y paginación, textos más limpios y subpáginas unificadas al estilo Camelia.",
+  "2.0.2": "Cuaderno y Prueba IA v2.0.2: filtrado exacto por categoría en el modo Cuaderno y prendas multicategoría, clasificación sin cruces de tipo y animación instantánea «¡Zas!» con aviso rápido de progreso al enviar una prueba."
 }
