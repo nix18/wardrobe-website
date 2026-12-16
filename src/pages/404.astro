@@ -1,13 +1,19 @@
 ---
+import { Picture } from 'astro:assets'
 import { translations } from "../lib/translate"
 import Base from '../layouts/Base.astro'
+import basket from '../assets/illustrations/atelier-sewing-basket.jpg'
 
-const { t, base, language } = translations(Astro.url.pathname)
+const { t, base } = translations(Astro.url.pathname)
 ---
 
 <Base title={t("Page not found", "页面不存在")}>
-  <section class="nf">
+  <section class="nf subpage-wash">
     <div class="wrap">
+      <div class="nf-art polaroid-box" aria-hidden="true">
+        <span class="nf-tape"></span>
+        <Picture src={basket} alt="" widths={[240, 480]} sizes="168px" formats={['avif', 'webp']} />
+      </div>
       <span class="eyebrow">404</span>
       <h1>{t("This page is missing from the wardrobe", "这件衣服不在衣柜里")}</h1>
       <p class="muted">{t("The page may have moved or been removed.", "你要找的页面不存在，可能已经移动或删除。")}</p>
@@ -18,13 +24,38 @@ const { t, base, language } = translations(Astro.url.pathname)
 
 <style>
   .nf {
-    padding-block: clamp(96px, 16vw, 200px);
+    padding-block: clamp(72px, 12vw, 150px);
     text-align: center;
   }
   .nf .wrap {
     display: grid;
     justify-items: center;
-    gap: 20px;
+    gap: 18px;
+  }
+  .nf-art {
+    position: relative;
+    width: 156px;
+    padding: 7px 7px 14px;
+    rotate: -2deg;
+  }
+  .nf-tape {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 54px;
+    height: 13px;
+    translate: -50% 0;
+    rotate: 3deg;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--clay-soft) 88%, #fff);
+    border: 1px solid color-mix(in srgb, var(--clay) 24%, transparent);
+  }
+  .nf-art :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
   }
   .nf h1 {
     font-size: clamp(32px, 5vw, 52px);

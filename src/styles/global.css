@@ -236,7 +236,9 @@ h3 {
 .btn-primary {
   background: var(--clay);
   color: var(--on-clay);
-  box-shadow: 0 10px 24px -12px rgb(184 93 111 / 0.82);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 250 251 / 0.26),
+    0 10px 24px -12px rgb(184 93 111 / 0.82);
 }
 
 .btn-primary:hover {
@@ -245,13 +247,14 @@ h3 {
 }
 
 .btn-ghost {
-  background: color-mix(in srgb, var(--card) 75%, transparent);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--clay) 24%, var(--line));
 }
 
 .btn-ghost:hover {
-  background: var(--card);
+  background: color-mix(in srgb, var(--clay-soft) 42%, var(--card));
+  color: var(--clay-ink);
 }
 
 .btn small {
@@ -282,7 +285,8 @@ h3 {
   height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  background: var(--paper-2);
+  background: color-mix(in srgb, var(--paper-2) 78%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
   color: var(--ink-2);
   font-size: 13px;
   white-space: nowrap;
@@ -290,17 +294,28 @@ h3 {
 
 .chip-clay {
   background: var(--clay-soft);
+  border-color: color-mix(in srgb, var(--clay) 28%, transparent);
   color: var(--clay-ink);
 }
 
 .chip-sage {
   background: var(--sage);
+  border-color: color-mix(in srgb, var(--sage-ink) 20%, transparent);
   color: var(--sage-ink);
 }
 
 .chip-amber {
   background: var(--amber-soft);
+  border-color: color-mix(in srgb, var(--amber) 32%, transparent);
   color: var(--amber-ink);
+}
+
+.subpage-wash {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(540px 260px at 88% 0%, color-mix(in srgb, var(--clay) 11%, transparent), transparent),
+    radial-gradient(420px 220px at 8% 18%, color-mix(in srgb, var(--sage) 45%, transparent), transparent);
 }
 
 /* ---------------------------------------------------------------- 手机外框 */
