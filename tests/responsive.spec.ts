@@ -99,4 +99,57 @@ test.describe('desktop pages', () => {
     await settle(page)
     await fitsViewport(page)
   })
+
+  for (const [width, height] of [
+    [1536, 720],
+    [1366, 660],
+    [1280, 540],
+    [1440, 900],
+    [390, 844],
+  ] as const) {
+    test(`screens section heading is never clipped or covered at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await page.goto('zh/')
+      await settle(page)
+      // Scroll directly to the #screens section (and mid-scroll when sticky horizontal gallery is active)
+      const checkHeading = async (scrollFraction: number) => {
+        const metrics = await page.evaluate(async (fraction) => {
+          const section = document.querySelector('#screens') as HTMLElement
+          const sticky = section.querySelector('.hs-sticky') as HTMLElement
+          const header = document.querySelector('.site-header') as HTMLElement
+          const eyebrow = section.querySelector('.eyebrow') as HTMLElement
+          const heading = section.querySelector('h2') as HTMLElement
+          const hsOn = section.classList.contains('hs-on')
+          const headerBottom = header.getBoundingClientRect().bottom
+          const targetTop = hsOn
+            ? section.offsetTop + Math.max(0, (section.offsetHeight - sticky.offsetHeight) * fraction)
+            : section.offsetTop - headerBottom - 8
+          window.scrollTo(0, targetTop)
+          await new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+          const stickyBox = sticky.getBoundingClientRect()
+          const eyebrowBox = eyebrow.getBoundingClientRect()
+          const headingBox = heading.getBoundingClientRect()
+          return {
+            hsOn,
+            headerBottom,
+            stickyTop: stickyBox.top,
+            stickyBottom: stickyBox.bottom,
+            eyebrowTop: eyebrowBox.top,
+            headingTop: headingBox.top,
+            headingBottom: headingBox.bottom,
+            headingText: heading.textContent?.trim(),
+          }
+        }, scrollFraction)
+        expect(metrics.headingText).toBe('温柔水彩留白，让你的漂亮衣服做主角')
+        // Eyebrow and H2 must never be clipped above .hs-sticky or hidden behind the 72px sticky .site-header
+        expect(metrics.eyebrowTop, JSON.stringify(metrics)).toBeGreaterThanOrEqual(metrics.headerBottom - 0.5)
+        expect(metrics.eyebrowTop, JSON.stringify(metrics)).toBeGreaterThanOrEqual(metrics.stickyTop - 0.5)
+        expect(metrics.headingTop, JSON.stringify(metrics)).toBeGreaterThanOrEqual(metrics.headerBottom + 20)
+        expect(metrics.headingBottom, JSON.stringify(metrics)).toBeLessThanOrEqual(height)
+      }
+      await checkHeading(0.05)
+      await checkHeading(0.5)
+      await fitsViewport(page)
+    })
+  }
 })
