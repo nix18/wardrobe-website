@@ -17,5 +17,6 @@
   "1.0.6": "Equilibrar os tons de pele e remover manchas amarelas-cinzentadas e áreas escuras ao redor do queixo.",
   "1.0.7": "Restaurado wardrobe e fotos de itens recentes após a importação de backup, com falta de miniaturas regenerados automaticamente.",
   "1.0.8": "Os resultados do Prova virtual mantêm a identidade facial do modelo através de mudanças de roupa, com menos patches, sombras e distorções.",
-  "1.0.9": "Criação de pose restaurada a partir de fotos e processamento de face. A geração de imagens agora continua em segundo plano."
+  "1.0.9": "Criação de pose restaurada a partir de fotos e processamento de face. A geração de imagens agora continua em segundo plano.",
+  "2.0.0": "Lookbook Aquarela Camélia v2.0: Estilista de Looks IA (marque livremente as peças sugeridas para provar com IA), gatinha «Rongrong», modo Lookbook washi tape, cartas 3D e guia IA em 30 segundos."
 }

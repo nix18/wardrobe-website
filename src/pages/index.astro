@@ -5,10 +5,14 @@ import Base from '../layouts/Base.astro'
 import Phone from '../components/Phone.astro'
 import AiMark from '../components/AiMark.astro'
 import Icon from '../components/Icon.astro'
+import StarGuideCard from '../components/StarGuideCard.astro'
 import { releases, downloadUrl, formatSize, formatDate, releaseSummary } from '../lib/releases'
 
 import { screensFor } from '../lib/screens'
 
+import heroAtelier from '../assets/illustrations/hero-watercolor-atelier.jpg'
+import ootdCards from '../assets/illustrations/ootd-moodboard-cards.jpg'
+import emptyArmoire from '../assets/illustrations/empty-wardrobe.jpg'
 import coat from '../assets/photos/coat.jpg'
 import dress from '../assets/photos/dress.jpg'
 import bag from '../assets/photos/bag.jpg'
@@ -26,52 +30,52 @@ const latest = all[0]
 const v = latest.data.version
 
 const screens = [
-  { screen: shots.wardrobe, title: t("Wardrobe", "衣柜"), text: t("Two-column layout with photos in their original proportions", "双列瀑布流，照片按原比例展示") },
-  { screen: shots.detail, title: t("Garment details", "衣物详情"), text: t("Multiple photos, AI descriptions, and tags", "多张照片、AI 描述与标签") },
-  { screen: shots.search, title: t("Search", "搜索"), text: t("Tag filters and natural-language search", "标签筛选与自然语言") },
-  { screen: shots.tryOn, title: t("AI try-on", "AI 试穿"), text: t("Models, garments, poses, backgrounds, and views", "模特、衣物、动作、背景与视角") },
-  { screen: shots.me, title: t("Profile", "我的"), text: t("A wardrobe overview and shortcuts", "衣橱概览与常用入口") },
-  { screen: shots.drawer, title: t("Sidebar", "侧边栏"), text: t("Bulk import, categories, AI services, and sync", "批量导入、分类、AI 服务、同步") },
-  { screen: shots.addSheet, title: t("Add garments", "添加衣物"), text: t("Take a photo or import several from your gallery", "拍照、相册多选、批量导入") },
-  { screen: shots.backgrounds, title: t("Try-on backgrounds", "试穿背景"), text: t("Built-in studios and empty scenes extracted from photos", "内置影棚与从照片提取的空场景") },
-  { screen: shots.wardrobeDark, title: t("Dark mode", "深色模式"), text: t("The same design, easier on the eyes at night", "同一套设计，夜里也舒服") },
-  { screen: shots.wardrobeDynamic, title: t("Wallpaper colors", "壁纸取色"), text: t("The interface follows your system colors", "整套界面跟随系统配色") },
+  { screen: shots.wardrobe, title: t("Wardrobe", "衣柜"), text: t("Two-column layout with photos in their original proportions", "水彩暖阳头图与双列相纸画廊，按原比例温柔陈列") },
+  { screen: shots.detail, title: t("Garment details", "衣物详情"), text: t("Multiple photos, AI descriptions, and tags", "多图轮播、风格标签与精致水彩小吊牌档案") },
+  { screen: shots.search, title: t("Search", "搜索"), text: t("Tag filters and natural-language search", "日常口语找衣服，逛街前还能拍张照温柔查重") },
+  { screen: shots.tryOn, title: t("AI try-on", "AI 试穿"), text: t("Models, garments, poses, backgrounds, and views", "专属模特、叠穿搭配、姿势影棚与正侧背三视图") },
+  { screen: shots.me, title: t("Profile", "我的"), text: t("A wardrobe overview and shortcuts", "手帐名片卡、和纸胶带近入拼贴条与常用入口") },
+  { screen: shots.drawer, title: t("Sidebar", "侧边栏"), text: t("Bulk import, categories, AI services, and sync", "绒绒猫迎接的衣帽间目录：导入、分类、助手与备份") },
+  { screen: shots.addSheet, title: t("Add garments", "添加衣物"), text: t("Take a photo or import several from your gallery", "随手拍一张、相册挑细节，或一叠美图批量收进衣柜") },
+  { screen: shots.backgrounds, title: t("Try-on backgrounds", "试穿背景"), text: t("Built-in studios and empty scenes extracted from photos", "内置柔光影棚，也可从喜欢的照片提取专属试衣空间") },
+  { screen: shots.wardrobeDark, title: t("Dark mode", "深色模式"), text: t("The same design, easier on the eyes at night", "梳妆台暖夜灯散景氛围，睡前挑明天穿搭也不刺眼") },
+  { screen: shots.wardrobeDynamic, title: t("Wallpaper colors", "壁纸取色"), text: t("The interface follows your system colors", "整套手帐配色可随你的手机壁纸心情变换") },
   { screen: shots.meDark, title: t("Profile in dark mode", "我的 · 深色"), text: '' },
 ]
 
 const details = [
-  { icon: 'layers', title: t("Layer garments", "多件叠穿"), text: t("Select up to eight garments across body areas. Select inner layers first and outer layers last.", "每个部位都能多选，一次最多 8 件。先选的穿在里层，后选的套在外面。") },
-  { icon: 'pose', title: t("Pose templates", "动作模板"), text: t("Use one of 11 built-in poses or create your own from a photo. The try-on uses the original pose and gestures as references.", "11 个内置动作，也可从照片创建自己的动作，试穿时参考原图的姿势与手势。") },
-  { icon: 'mannequin', title: t("Your model", "你的模特"), text: t("Choose from six body presets or upload a photo to create a reference model. The app can suggest measurements using Chinese national sizing standards.", "6 种预置身材，或上传自己的照片生成标准形象；身高、三围可按国标号型推荐。") },
-  { icon: 'face', title: t("Appearance", "外观风格"), text: t("Pick makeup, retouching, expressions, and a visual style. The default is a soft portrait look, and you can change it for each try-on.", "妆容、美颜、表情和画面风格可选，默认是讨喜的甜美写真；试穿时还能临时换一套。") },
-  { icon: 'duplicate', title: t("Find duplicates by photo", "以图查重"), text: t("Photograph an item before buying it. Vector search finds similar items, then an AI model checks them one by one.", "新衣服先拍一张：向量召回候选，再让模型逐一比对，避免买重。") },
-  { icon: 'pose', title: t("Background templates", "背景模板"), text: t("Pick a built-in studio or extract an empty scene from a photo. All three views share the same background.", "选择内置影棚，或从照片提取空场景。三个视角共用同一背景，换装与背景一次完成。") },
-  { icon: 'tag', title: t("AI-generated labels", "AI 生成标识"), text: t("AI images include a visible label and embedded metadata under GB 45438-2025.", "AI 图片按 GB 45438-2025 加显式标识，并在文件中写入隐式标识。") },
+  { icon: 'layers', title: t("Layer garments", "多件叠穿搭配"), text: t("Select up to eight garments across body areas. Select inner layers first and outer layers last.", "从内搭衬衫、外套到鞋包配饰一次可挑 8 件，先选穿在里层、后选披在外面。") },
+  { icon: 'pose', title: t("Pose templates", "拍照姿势参考"), text: t("Use one of 11 built-in poses or create your own from a photo. The try-on uses the original pose and gestures as references.", "内置 11 种自然穿搭姿势，也能传一张种草街拍提取同款站姿与手势。") },
+  { icon: 'mannequin', title: t("Your model", "你的专属模特"), text: t("Choose from six body presets or upload a photo to create a reference model. The app can suggest measurements using Chinese national sizing standards.", "6 种常见身形一键选用，或上传照片生成像你一样的专属试衣模特。") },
+  { icon: 'face', title: t("Appearance", "妆容与出片氛围"), text: t("Pick makeup, retouching, expressions, and a visual style. The default is a soft portrait look, and you can change it for each try-on.", "默认清透温柔写真妆感，试穿时随时切换妆容、笑意与画面色调。") },
+  { icon: 'duplicate', title: t("Find duplicates by photo", "逛街买前冷静镜"), text: t("Photograph an item before buying it. Vector search finds similar items, then an AI model checks them one by one.", "种草下单前先拍一张：悄悄回衣柜翻翻有没有几乎一样的姐妹款，省钱又不吃灰。") },
+  { icon: 'pose', title: t("Background templates", "试衣间背景"), text: t("Pick a built-in studio or extract an empty scene from a photo. All three views share the same background.", "法式窗边、极简画廊任选，正侧背三张试穿图保持同一光影空间。") },
+  { icon: 'tag', title: t("AI-generated labels", "合规水印标识"), text: t("AI images include a visible label and embedded metadata under GB 45438-2025.", "生成的试穿美照自带轻巧玻璃胶囊标识与隐式元数据，分享更安心。") },
 ] as const
 
-const chatProviders = ['OpenAI', 'Claude', 'Gemini', 'DeepSeek', t("Qwen", "通义千问"), t("Zhipu GLM", "智谱 GLM"), t("Doubao", "豆包"), 'Kimi', t("SiliconFlow", "硅基流动"), 'OpenRouter', 'Ollama']
+const chatProviders = [t("Doubao", "豆包"), t("Qwen", "通义千问"), t("Zhipu GLM", "智谱清言（含 0 元免费款）"), 'Gemini', t("SiliconFlow", "硅基流动"), 'DeepSeek', 'Kimi', 'OpenAI', 'Claude', 'OpenRouter', 'Ollama']
 const imageProviders = [t("Doubao Seedream", "豆包 Seedream"), t("Qwen Image", "通义千问图像"), t("Wanxiang", "通义万相"), t("Gemini Image", "Gemini 图像"), 'OpenAI gpt-image', 'OpenRouter']
 
 const faqs = [
   {
-    q: t("Is Wardrobe free?", "小衣柜收费吗？"),
-    a: t("The app is free. Your AI provider bills recognition and image generation by usage and model. The try-on screen estimates the number of image generation calls.", "应用免费。AI 识别和生图由你自己配置的服务商按量计费，费用取决于选用的模型；试穿页会提示这次大约调用几次图像模型。"),
+    q: t("Is Wardrobe free?", "小衣柜收费吗？有广告吗？"),
+    a: t("The app is completely free and ad-free. Manual organizing, Lookbook pages, and OOTD Card Flip work without any setup. Optional AI recognition and try-on use your chosen AI provider (several offer generous free tiers or ¥0 free recognition).", "小衣柜完全免费、无广告、免注册。手动收衣服、手帐画册视图和「今日穿搭灵感翻牌」装好就能直接玩；想要自动贴标签或试衣镜时，向导里也有长期 0 元免费识图卡或新人免费额度套餐可选。"),
   },
   {
-    q: t("What do I need to get started?", "开始使用需要准备什么？"),
-    a: t("Use an Android 8.0 or later phone and a chat model that accepts images for garment recognition. For AI try-on, add an image generation provider such as Doubao Seedream or Qwen Image.", "一台 Android 8.0 及以上的手机，以及一个支持图片输入的对话模型（用于识别衣物）。想用 AI 试穿，再添加一个图像生成服务，例如豆包 Seedream 或通义千问图像。"),
+    q: t("I’m not tech-savvy — is AI hard to set up?", "我不太懂技术，配 AI 小助手会不会很复杂？"),
+    a: t("Not at all! v2.0 includes a 30-second guided setup built for beginners: pick a visual bundle card (like Doubao, Qwen, Gemini, or free Zhipu), follow 3 plain-language steps to copy one key, and tap Paste — tagging and try-on are wired up automatically.", "完全不用担心！v2.0 专门准备了「30 秒傻瓜式点亮向导」：挑一张顺眼的套餐卡（如豆包全能包、千问全能包或智谱 0 元免费认衣卡），跟着 3 句大白话点开官网复制一串钥匙，回来点「一键粘贴」就自动配好啦，不用懂任何技术词。"),
   },
   {
-    q: t("Are my photos uploaded?", "我的照片会被上传吗？"),
-    a: t("Wardrobe has no app backend. When you use AI, photos go to the provider you configured. If you enable cloud sync, data goes to your chosen Google Drive, WebDAV, or FTP account.", "小衣柜没有自己的服务器。照片只在你使用 AI 功能时发给你配置的 AI 服务商；开启云同步后，数据同步到你指定的谷歌云盘、WebDAV 或 FTP。"),
+    q: t("Are my photos uploaded?", "我的衣服和模特照片安全吗？会被上传吗？"),
+    a: t("Wardrobe has no app server of its own. All photos and outfit journals stay privately on your phone by default. Photos are sent only to the AI service you chose when tagging or trying on, or to your own cloud drive / ZIP backup when you back up.", "小衣柜没有自己的后台服务器，你的衣服和模特照片默认只安放在你自己的手机里，谁也看不到。只有在你点识图/试穿时发给你选的 AI 助手，或者由你自己打包 ZIP / 同步到自己的坚果云与网盘。"),
   },
   {
-    q: t("Is my API key secure?", "API Key 安全吗？"),
-    a: t("Your API key is encrypted on your phone with Android Keystore and excluded from sync and backups. Re-enter it under AI Services on a new phone.", "API Key 用 Android Keystore 加密保存在本机，不会被同步或备份。换新手机时，在「AI 服务」里重新填写一次即可。"),
+    q: t("How do I move my closet to a new phone?", "换新手机时怎么把衣柜搬过去？"),
+    a: t("The easiest way is Phone ZIP Backup under Backup & Sync: pack all photos, tags, and try-on looks into one file, send it to your new phone, and tap Restore. You can also use one-tap Nutstore WebDAV or Google Drive sync.", "最省心的是「手机打包 ZIP 备份」：一键把所有衣服照片、标签和试穿美照打成一个包，发到新手机点「从备份恢复」就整整齐齐回来啦；平时也可以一键连坚果云或谷歌云盘自动同步。"),
   },
   {
     q: t("Is there an iPhone version?", "有 iPhone 版吗？"),
-    a: t("Wardrobe is currently available for Android.", "目前只有 Android 版。"),
+    a: t("Wardrobe is currently crafted for Android phones and tablets (Android 8.0+).", "目前小衣柜专为 Android 手机与平板打造（支持 Android 8.0 及以上）。"),
   },
 ]
 ---
@@ -81,10 +85,13 @@ const faqs = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow reveal">{t("Wardrobe, organized by AI", "AI 智能整理衣柜")}</span>
-        <h1 class="reveal" style="--delay: .05s"><span>{t("Your wardrobe,", "你的衣柜，")}</span><span>{t("organized and ready to try on.", "会整理，也会试穿。")}</span></h1>
+        <span class="eyebrow reveal">{t("Watercolor Lookbook & AI Fitting Mirror", "法式水彩穿搭手帐 · 私人试衣镜")}</span>
+        <h1 class="reveal" style="--delay: .05s">
+          <span>{t("Your favorite clothes,", "每一件心爱的衣服，")}</span>
+          <span>{t("curated like a lookbook.", "都值得温柔珍藏。")}</span>
+        </h1>
         <p class="lead reveal" style="--delay: .1s">
-          {t("Photograph your clothes to tag categories, colors, seasons, and materials with AI. Find what you want to wear in your own words, then choose an outfit and a model to generate front, side, and back try-on images.", "拍下衣服，AI 自动补全类别、颜色、季节和材质；想穿什么，用一句话就能找到。挑几件搭配、选一位模特，生成正面、侧面、背面三张试穿图。")}
+          {t("Snap your clothes to auto-tag colors, seasons, and styles into a cozy watercolor lookbook. Let your AI Outfit Stylist curate multi-piece looks from your closet—freely check the pieces you want—and preview front, side, and back try-ons in your fitting mirror.", "拍下心爱的美衣，自动认出颜色、季节与风格收进水彩手帐画册；出门前让 AI 穿搭灵感师从衣柜搭出几套神仙组合，自由勾选心仪单品，一键走进试衣镜看看正面、侧面与背面的上身效果。")}
         </p>
         <div class="hero-actions reveal" style="--delay: .15s">
           <a class="btn btn-primary" href={downloadUrl(v)} data-download>
@@ -98,33 +105,29 @@ const faqs = [
           </a>
         </div>
         <p class="hero-meta muted reveal" style="--delay: .2s">
-          <span><Icon name="phone" size={16} />
-{t("Android 8.0 or later", "Android 8.0 及以上")}</span>
-          <span><Icon name="shield" size={16} />
-{t("Stored on your device", "数据保存在本机")}</span>
-          <span><Icon name="key" size={16} />
-{t("Bring your own AI provider", "使用你自己的 AI 服务")}</span>
+          <span><Icon name="phone" size={16} />{t("Android 8.0 or later", "Android 8.0 及以上")}</span>
+          <span><Icon name="shield" size={16} />{t("Private on your phone · Ad-free", "照片仅存本机 · 纯净无广告")}</span>
+          <span><Icon name="sparkle" size={16} />{t("30-sec beginner AI guide", "30 秒零门槛点亮向导")}</span>
         </p>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
-        <div class="hero-photo reveal" style="--delay: .1s">
-          <Picture src={front} alt="" widths={[360, 720]} sizes="360px" formats={['avif', 'webp']} loading="eager" />
-          <AiMark />
+        <div class="hero-atelier polaroid-box reveal" style="--delay: .08s">
+          <span class="hero-washi"></span>
+          <Picture src={heroAtelier} alt="" widths={[420, 840]} sizes="(max-width: 520px) 84vw, 420px" formats={['avif', 'webp']} loading="eager" />
         </div>
-        <Phone screen={shots.wardrobe} alt="" width={262} eager class="hero-phone reveal" />
-        <div class="float-card tags reveal" style="--delay: .35s">
-          <span class="float-title"><Icon name="sparkle" size={15} />
-{t("AI tagging complete", "AI 识别完成")}</span>
+        <Phone screen={shots.wardrobe} alt="" width={256} eager class="hero-phone reveal" />
+        <div class="float-card tags reveal" style="--delay: .32s">
+          <span class="float-title"><Icon name="sparkle" size={15} />{t("Lookbook tags ready", "手帐标签已贴好")}</span>
           <div class="chips">
             <span class="chip chip-clay">{t("Coat", "外套")}</span>
             <span class="chip">{t("Camel", "驼色")}</span>
             <span class="chip">{t("Wool", "羊毛")}</span>
-            <span class="chip">{t("Fall and winter", "秋冬")}</span>
+            <span class="chip chip-sage">{t("Fall and winter", "秋冬")}</span>
             <span class="chip">{t("Workwear", "通勤")}</span>
           </div>
         </div>
-        <div class="float-card views reveal" style="--delay: .45s">
+        <div class="float-card views reveal" style="--delay: .42s">
           {
             [front, side, back].map((img) => (
               <Picture src={img} alt="" widths={[120]} sizes="60px" formats={['avif', 'webp']} />
@@ -136,24 +139,93 @@ const faqs = [
     </div>
   </section>
 
+  <!-- ---------------------------------------------------------------- v2.0 法式水彩衣帽间全新体验 -->
+  <section class="section atelier-highlights">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">{t("New in v2.0 · Watercolor Atelier", "v2.0 温柔焕新 · 水彩穿搭手帐间")}</span>
+        <h2>{t("Not a cold database — a cozy dressing room full of little joys", "不做冷冰冰的表格，做一间有温度的私人衣帽间")}</h2>
+        <p>{t("Designed for outfit lovers who enjoy buying, styling, and organizing clothes—with tactile lookbook collages, a purring studio cat companion, and zero technical jargon.", "专为喜欢买衣服、搭衣服、理衣橱的你重新打磨：从水彩窗影、和纸胶带画册到零术语引导，每一次翻衣柜都像翻阅专属时尚手帐。")}</p>
+      </div>
+
+      <div class="hl-grid">
+        <article class="hl-card atelier-card reveal">
+          <div class="hl-art polaroid-box">
+            <span class="hl-tape tape-rose" aria-hidden="true"></span>
+            <Picture src={ootdCards} alt={t("Watercolor OOTD fashion cards pinned with pastel washi tape", "用碎花和纸胶带拼贴的三张水彩穿搭灵感手帐卡")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
+          </div>
+          <div class="hl-body">
+            <span class="chip chip-clay">{t("AI Outfit Stylist & 3D Card Flip", "AI 灵感搭配 · 自由勾选试穿")}</span>
+            <h3>{t("AI Outfit Inspiration & Moodboard Deck", "AI 穿搭灵感师 & 3D 翻牌手帐桌")}</h3>
+            <p>{t("Tell AI your occasion or weather to curate 2–3 cohesive looks from your closet—freely check or uncheck pieces in any combo and send them straight to AI Try-On, or flip 3D watercolor cards pinned with washi tape!", "输入约会、通勤或天气心情，AI 从你的真实衣柜搭出多套有色彩解说的灵感方案，可自由勾选/取消组合里的任意单品一键去 AI 试穿；也能玩三卡 3D 翻牌并用和纸胶带贴住心头好。")}
+            </p>
+          </div>
+        </article>
+
+        <article class="hl-card atelier-card reveal" style="--delay: .07s">
+          <div class="hl-art polaroid-box">
+            <span class="hl-tape tape-sage" aria-hidden="true"></span>
+            <Picture src={emptyArmoire} alt={t("Sunlit vintage cream armoire with camellia flowers and fluffy atelier cat", "洒满阳光的法式奶油衣橱、山茶花与系丝带的绒绒猫")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
+          </div>
+          <div class="hl-body">
+            <span class="chip chip-sage">{t("Atelier Cat & Scrapbook View", "绒绒猫摸摸头 · 手帐画册双视图")}</span>
+            <h3>{t("Purring Companion “Rongrong” & Lookbook Pages", "工坊猫咪「绒绒」与和纸胶带画册")}</h3>
+            <p>{t("Switch between a clean Gallery and Washi-Tape Lookbook pages. Pet Rongrong the studio cat on her velvet cushion to hear a happy purr and a sweet styling whisper.", "支持「画廊 ↔ 手帐画册」一键切换，美衣用莫兰迪色和纸胶带错落贴在亚麻书页上；摸摸窝在软垫上的绒绒猫，还会眯眼呼噜噜给你递穿搭小便签。")}</p>
+          </div>
+        </article>
+
+        <article class="hl-card atelier-card hl-wizard reveal" style="--delay: .14s">
+          <div class="wizard-preview" aria-hidden="true">
+            <div class="wp-step">
+              <span class="wp-num">1</span>
+              <div>
+                <strong>{t("Pick a friendly bundle card", "挑一张顺眼的套餐卡")}</strong>
+                <span>{t("Doubao / Qwen / Gemini / ¥0 Free Zhipu", "豆包 / 千问 / Gemini / 智谱 0 元免费卡")}</span>
+              </div>
+            </div>
+            <div class="wp-step">
+              <span class="wp-num">2</span>
+              <div>
+                <strong>{t("Paste 1 key from clipboard", "点一下「一键粘贴」钥匙")}</strong>
+                <span>{t("No URLs, model IDs, or code needed", "免填网址、免选模型 ID、零技术黑话")}</span>
+              </div>
+            </div>
+            <div class="wp-step wp-done">
+              <span class="wp-num">✦</span>
+              <div>
+                <strong>{t("Auto-tagging & mirror ready!", "自动认衣服 + 试衣镜一次就位！")}</strong>
+                <span>{t("Encrypted safely on your phone", "钥匙仅在本机硬件加密保存")}</span>
+              </div>
+            </div>
+          </div>
+          <div class="hl-body">
+            <span class="chip chip-amber">{t("Zero Jargon · Beginner Friendly", "零技术门槛 · 小白 30 秒搞定")}</span>
+            <h3>{t("30-Sec One-Paste AI Concierge", "30 秒傻瓜式点亮向导")}</h3>
+            <p>{t("Never touched an API key before? Follow three plain-language steps and paste once—Wardrobe automatically wires up photo recognition, duplicate checks, and multi-piece try-on for you.", "从来没接触过配置也没关系：把复杂的接口参数全部藏进幕后，跟着 3 句大白话粘贴一次，自动认衣服、查重与多件试穿就替你全部分流配好啦。")}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ---------------------------------------------------------------- 三项主要功能 -->
   <section id="features" class="section features">
     <div class="wrap">
       <div class="feature">
         <div class="feature-copy reveal">
-          <span class="eyebrow">{t("01 · Organize", "01 · 整理")}</span>
-          <h2>{t("Snap a photo and let AI do the tagging", "拍一张，标签自动补全")}</h2>
+          <span class="eyebrow">{t("01 · Organize", "01 · 收纳手帐")}</span>
+          <h2>{t("Snap a photo and let AI do the tagging", "随手拍张照，吊牌与风格自动写好")}</h2>
           <p>
-            {t("Take a photo or import one from your gallery. A multimodal model identifies category, color, season, material, and style, then writes a short description. Bulk tagging runs in the background, and failed items can be retried.", "拍照或从相册导入，多模态大模型识别类别、颜色、季节、材质和风格，并写好一句描述。批量导入时在后台同时识别，失败的可以一键重试。")}
+            {t("Take a photo or import a batch from your album. Your styling helper recognizes category, color, season, fabric, and vibe, then tucks everything neatly into your lookbook—or tap quick 1-click category chips anytime without AI.", "拍照或从相册一次挑一叠美图，穿搭小助手会在后台悄悄认出类别、颜色、季节、材质与风格，并写好温柔的一句描述；不配 AI 也能一键点选快捷分类与色卡。")}
           </p>
           <ul class="checks">
-            <li><Icon name="check" size={18} />{t("Assign garments to multiple categories and customize categories, styles, and storage locations", "一件衣服可以同时属于多个类别，类别、风格、存放位置都能自定义")}</li>
-            <li><Icon name="check" size={18} />{t("Record brand, size, price, and notes, and mark your go-to pieces as favorites", "记录品牌、尺码、价格、备注，常穿的加上收藏")}</li>
-            <li><Icon name="check" size={18} />{t("Choose separate AI providers for tagging, duplicate checks, and search", "识图、查重、搜索可以分别指定不同的 AI 服务")}</li>
+            <li><Icon name="check" size={18} />{t("Assign garments to multiple categories and customize categories, styles, and storage locations", "常穿衣柜、换季收纳箱随心分区，类别、风格与存放位置都能按你的习惯命名")}</li>
+            <li><Icon name="check" size={18} />{t("Record brand, size, price, and notes, and mark your go-to pieces as favorites", "精致水彩小吊牌记录品牌、尺码、价格与穿搭心得，心头好点亮小爱心")}</li>
+            <li><Icon name="check" size={18} />{t("Split a full-outfit street snap into individual wearable pieces for your closet", "拍了一整套穿搭照？还能拆分成上衣、半裙、鞋包多件单品分别搭配")}</li>
           </ul>
         </div>
         <div class="feature-visual tone-sand reveal" style="--delay: .1s">
-          <Phone screen={shots.detail} alt={t("Garment details for a camel double-breasted wool coat with AI description and tags", "衣物详情：驼色双排扣羊毛大衣，带 AI 描述与标签")} width={268} />
+          <Phone screen={shots.detail} alt={t("Garment details for a camel double-breasted wool coat with AI description and tags", "衣物详情：驼色双排扣羊毛大衣，带水彩吊牌、描述与标签")} width={268} />
           <div class="side-stack">
             <div class="photo-tile"><Picture src={dress} alt={t("Burgundy floral slip dress", "酒红色碎花吊带连衣裙")} widths={[200, 400]} sizes="150px" formats={['avif', 'webp']} /></div>
             <div class="photo-tile"><Picture src={bag} alt={t("Caramel leather tote", "焦糖色皮质托特包")} widths={[200, 400]} sizes="150px" formats={['avif', 'webp']} /></div>
@@ -163,22 +235,22 @@ const faqs = [
 
       <div class="feature flip">
         <div class="feature-copy reveal">
-          <span class="eyebrow">{t("02 · Find", "02 · 查找")}</span>
-          <h2>{t("Describe what you want to wear", "想穿什么，说出来就行")}</h2>
+          <span class="eyebrow">{t("02 · Find & Mindful Shopping", "02 · 心愿寻衣 & 买前冷静镜")}</span>
+          <h2>{t("Describe your mood, or check for closet twins before buying", "随口说出穿搭心愿，买前还能照照撞款姐妹")}</h2>
           <p>
-            {t("Type “a coat for commuting in fall and winter.” The app turns your description into filters such as season and occasion and ranks the results with a local vector index. You can also filter by category, style, storage location, or favorites.", "输入“秋冬通勤穿的外套”，描述会被理解成季节、场合等标签条件，再结合本地向量索引排序。也可以按类别、风格、存放位置组合筛选，只看收藏。")}
+            {t("Say “a gentle coat for autumn commuting” and find matching pieces right away. Tempted by a new top while shopping? Snap a photo or screenshot to gently check if a twin sister is already waiting at home.", "输入“周末看展穿的温柔大衣”，立刻翻出衣柜里契合季节与场合的那几件。逛街或网购心动时传张截图，先温柔翻翻家里是不是已经有超像的姐妹款啦～")}
           </p>
           <ul class="checks">
-            <li><Icon name="check" size={18} />{t("Search with an offline index, with optional remote embeddings", "本地离线索引，搜索不依赖网络；可选远程 Embedding")}</li>
-            <li><Icon name="check" size={18} />{t("Find similar garments by photo, then have a model check whether they are duplicates", "以图查重：先召回相似候选，再让模型逐一比对是不是同一件")}</li>
+            <li><Icon name="check" size={18} />{t("Search with an offline index, with optional remote embeddings", "本地极速检索，断网也能按颜色、季节、只看收藏秒翻衣柜")}</li>
+            <li><Icon name="check" size={18} />{t("Find similar garments by photo, then have a model check whether they are duplicates", "理性种草小便签：比对领口、版型与细节差异，拒绝买重吃灰，唤醒衣柜旧爱")}</li>
           </ul>
         </div>
         <div class="feature-visual tone-mist reveal" style="--delay: .1s">
-          <Phone screen={shots.search} alt={t("Search for a fall or winter work coat using everyday language", "搜索：用自然语言找到秋冬通勤的外套")} width={268} />
+          <Phone screen={shots.search} alt={t("Search for a fall or winter work coat using everyday language", "搜索：用日常口语找到秋冬通勤的外套")} width={268} />
           <div class="query-card">
-            <span class="muted">{t("You say", "你说")}</span>
-            <strong>{t("“A coat for commuting in fall and winter”", "“秋冬通勤穿的外套”")}</strong>
-            <span class="muted">{t("Interpreted as", "理解为")}</span>
+            <span class="muted">{t("Your styling wish", "你的穿搭心愿")}</span>
+            <strong>{t("“A coat for commuting in fall and winter”", "“秋冬通勤穿的温柔外套”")}</strong>
+            <span class="muted">{t("Picked up for you", "贴心拆解为")}</span>
             <div class="chips">
               <span class="chip chip-clay">{t("Season: Fall and winter", "季节：秋冬")}</span>
               <span class="chip chip-clay">{t("Occasion: Commuting", "场合：通勤")}</span>
@@ -190,16 +262,16 @@ const faqs = [
 
       <div class="feature tryon">
         <div class="feature-copy reveal">
-          <span class="eyebrow">{t("03 · Try on", "03 · 试穿")}</span>
-          <h2>{t("See how an outfit looks on a model", "挑几件衣服，看它穿在身上")}</h2>
+          <span class="eyebrow">{t("03 · Fitting Mirror", "03 · 法式试衣镜")}</span>
+          <h2>{t("See how an outfit looks on your personal model", "不用把床铺翻乱，先在试衣镜里看看上身效果")}</h2>
           <p>
-            {t("Choose a model and garments to generate front, side, and back views at once. Each image uses the matching model view and a head-and-shoulders reference to keep the person and garments consistent. Generation continues in the background when you leave the page.", "选好模特和衣物，正面、侧面、背面三个视角同时生成，每张都以模特同一视角的形象为底图、以头肩特写为长相参考，三张图里的人和衣物保持一致。生成在后台排队进行，离开页面也不会中断。")}
+            {t("Send your checked pieces straight from AI Outfit Stylist—or layer up to 8 garments yourself—to generate front, side, and back views on your model at once. Keep browsing while your look develops quietly in the background.", "在「AI 灵感搭配」挑中心仪方案并自由勾选想要试穿的衣服组合后，可一键送入试衣镜（也支持手动叠穿最多 8 件），一次生成正面、侧面、背面三张全身照，人物长相与衣服细节自然统一。")}
           </p>
         </div>
         <div class="flow reveal" style="--delay: .1s">
           <div class="flow-inputs">
             <div class="flow-group">
-              <span class="flow-label">{t("Garments", "衣物")}</span>
+              <span class="flow-label">{t("Garments", "挑选美衣")}</span>
               <div class="flow-garments">
                 {
                   [
@@ -216,7 +288,7 @@ const faqs = [
             </div>
             <span class="flow-plus" aria-hidden="true">+</span>
             <div class="flow-group">
-              <span class="flow-label">{t("Model", "模特")}</span>
+              <span class="flow-label">{t("Model", "专属模特")}</span>
               <div class="photo-tile model">
                 <Picture src={model} alt={t("Model reference", "模特形象")} widths={[180, 360]} sizes="140px" formats={['avif', 'webp']} />
                 <AiMark />
@@ -263,37 +335,37 @@ const faqs = [
   <section class="section privacy-band">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">{t("Your data, your device", "数据就在你的设备上")}</span>
-        <h2>{t("Your wardrobe, your data", "衣柜是你的，数据也是")}</h2>
-        <p>{t("Wardrobe has no app backend. Clothes, photos, and try-on history stay on your phone. To use multiple devices, sync to your own cloud storage.", "小衣柜没有自己的服务器。衣物、照片和试穿记录保存在手机里，想在多台设备上用，就同步到你自己的网盘。")}</p>
+        <span class="eyebrow">{t("Private & peaceful", "安心私密的个人空间")}</span>
+        <h2>{t("Your closet stays quietly on your own phone", "你的私人衣帽间，只属于你自己")}</h2>
+        <p>{t("No account registration, no social feed pressure, no ads, and no app cloud server peeking at your photos. Everything lives safely on your phone.", "免注册账号、没有社交攀比、没有广告打扰，也没有任何应用服务器收集你的照片。每一件衣服和试穿记录，都安安静静躺在你的手机里。")}</p>
       </div>
       <div class="trust-grid">
         <div class="trust card reveal">
           <Icon name="phone" size={26} />
-          <h3>{t("Local first", "本地优先")}</h3>
-          <p>{t("All data stays on your device by default. Uninstalling removes the local data. You can export a ZIP backup at any time.", "所有数据默认只在本机。卸载应用即删除全部本地数据；也可以随时导出 zip 备份。")}</p>
+          <h3>{t("Stored on this phone", "照片默认仅存本机")}</h3>
+          <p>{t("All photos, tags, and outfits stay on your device. Moving to a new phone? Export one complete ZIP package in a single tap and restore effortlessly.", "所有照片与手帐标签默认只保存在手机本地；换新手机时，一键打包成单个 ZIP 备份文件即可完整搬家。")}</p>
         </div>
         <div class="trust card reveal" style="--delay: .05s">
           <Icon name="key" size={26} />
-          <h3>{t("Bring your own AI", "自带 AI 服务")}</h3>
-          <p>{t("Enter your own API key. It is encrypted on your phone and excluded from sync and backups. Photos go to your chosen provider only when you use AI.", "填写你自己的 API Key，加密保存在本机，不会被同步或备份。只有使用 AI 功能时，照片才会发给你选的服务商。")}</p>
+          <h3>{t("Hardware-encrypted keys", "钥匙本机硬件加密")}</h3>
+          <p>{t("Your AI key is locked inside Android Keystore on your phone and never included in cloud backups. Photos are sent only when you ask your AI helper to tag or try on.", "AI 钥匙通过手机底层安全芯片加密保管，绝不外传。只有你主动点识图或试穿时，单张照片才会发给你选的助手。")}</p>
         </div>
         <div class="trust card reveal" style="--delay: .1s">
           <Icon name="sync" size={26} />
-          <h3>{t("Sync across devices", "多端同步")}</h3>
-          <p>{t("Use Google Drive, WebDAV (Nutstore, Nextcloud, or Synology), or FTP/FTPS. Changes sync in the background. Sign in to the same account on a new phone.", "谷歌云盘、WebDAV（坚果云、Nextcloud、群晖）、FTP/FTPS。改动后自动在后台同步，换手机登录同一账号即可。")}</p>
+          <h3>{t("Easy cloud backup when you want", "一键坚果云与网盘同步")}</h3>
+          <p>{t("Includes a 1-minute Nutstore guide with auto-filled server URL, plus Google Drive and WebDAV/FTP support so your closet stays safe across devices.", "内置 1 分钟坚果云保姆级小抄与一键填地址按钮，同时支持谷歌云盘与 WebDAV，多设备也能安心同步。")}</p>
         </div>
       </div>
       <div class="providers reveal">
         <div>
-          <span class="providers-label">{t("Tagging and search", "识图与搜索")}</span>
+          <span class="providers-label">{t("Tagging and search", "支持识图助手")}</span>
           <div class="chips">{chatProviders.map((p) => <span class="chip">{p}</span>)}</div>
         </div>
         <div>
-          <span class="providers-label">{t("Image generation", "图像生成")}</span>
+          <span class="providers-label">{t("Image generation", "支持试衣生图")}</span>
           <div class="chips">{imageProviders.map((p) => <span class="chip">{p}</span>)}</div>
         </div>
-        <p class="muted small">{t("Works with OpenAI Chat Completions, Responses, and Anthropic Messages. Customize endpoints, models, request parameters, and individual prompt templates.", "兼容 OpenAI Chat Completions、Responses 与 Anthropic Messages 接口，可自定义地址、模型与请求参数；提示词模板可以逐个修改。")}</p>
+        <p class="muted small">{t("Beginners can activate recommended packs in 30 seconds; power users can also customize OpenAI / Anthropic / local Ollama endpoints and prompts.", "新手可用 30 秒向导一键配齐推荐套餐；进阶玩家同样支持自定义任意兼容接口与提示词模板。")}</p>
       </div>
     </div>
   </section>
@@ -303,9 +375,9 @@ const faqs = [
     <div class="hs-sticky">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">{t("Designed to stay out of the way", "轻松整理衣柜")}</span>
-          <h2>{t("A simple interface that puts your clothes first", "界面克制，让衣服成为主角")}</h2>
-          <p>{t("Rounded white cards sit on a light gray canvas, with clay accents for selections, favorites, and primary actions. Dark mode and system wallpaper colors are supported.", "浅灰画布上的白色圆角卡片，陶土色只用在选中、收藏和主要按钮上。支持深色模式，也能跟随系统壁纸取色。")}</p>
+          <span class="eyebrow">{t("Aesthetic & calm", "山茶豆沙粉与水彩画纸")}</span>
+          <h2>{t("Gentle colors that let your clothes shine", "温柔水彩留白，让你的漂亮衣服做主角")}</h2>
+          <p>{t("Warm cotton watercolor paper paired with crisp lookbook cards, dusty camellia rose accents, and a cozy boudoir lamp dark mode for late-night outfit planning.", "温润棉浆水彩纸底色衬托纯净相纸白卡，干枯山茶玫瑰粉点亮收藏与火漆加号；夜晚自动切换柔和梳妆台夜灯模式，也能跟随手机壁纸取色。")}</p>
         </div>
       </div>
       <div class="gallery" aria-label={t("App screenshots", "应用界面截图")}>
@@ -329,12 +401,19 @@ const faqs = [
     </div>
   </section>
 
+  <!-- ---------------------------------------------------------------- 送颗小星星（GitHub Star 引导） -->
+  <section class="section star-section">
+    <div class="wrap">
+      <StarGuideCard />
+    </div>
+  </section>
+
   <!-- ---------------------------------------------------------------- 最近更新 -->
   <section class="section updates">
     <div class="wrap updates-grid">
       <div class="section-head reveal">
-        <span class="eyebrow">{t("Release notes", "更新说明")}</span>
-        <h2>{t("Latest updates", "持续更新")}</h2>
+        <span class="eyebrow">{t("Release notes", "手帐更新志")}</span>
+        <h2>{t("Latest updates", "持续打磨的小美好")}</h2>
         <a class="btn btn-ghost" href={`${base}changelog/`}>
           {t("Full changelog", "全部更新日志")}
           <Icon name="arrow" size={18} />
@@ -366,7 +445,7 @@ const faqs = [
     <div class="wrap faq-grid">
       <div class="section-head reveal">
         <span class="eyebrow">FAQ</span>
-        <h2>{t("Frequently asked questions", "常见问题")}</h2>
+        <h2>{t("Frequently asked questions", "贴心答疑")}</h2>
       </div>
       <div class="faq-list">
         {
@@ -389,15 +468,15 @@ const faqs = [
         <AiMark dark />
       </div>
       <div class="cta-copy">
-        <h2>{t("Take your wardrobe with you.", "把整个衣柜，装进手机。")}</h2>
-        <p>{t("Download for free and use your own AI provider.", "免费下载，使用你自己的 AI 服务。")}</p>
+        <h2>{t("Move your favorite clothes into a cozy pocket lookbook.", "把一柜子心爱美衣，收进掌心水彩手帐。")}</h2>
+        <p>{t("Free, ad-free, and private on your Android phone — with Rongrong the studio cat waiting inside.", "免费无广告，私密安放在你的手机里——绒绒猫已经在衣帽间等你啦。")}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={downloadUrl(v)} data-download>
             <Icon name="download" size={20} />
             {t("Download", "下载")} v{v}
             <small>{formatSize(latest.data.size)}</small>
           </a>
-          <a class="btn btn-ghost on-dark" href={`${base}download/`}>{t("Installation instructions", "安装说明")}</a>
+          <a class="btn btn-ghost on-dark" href={`${base}download/`}>{t("Beginner install guide", "3 步轻松安装指南")}</a>
         </div>
       </div>
     </div>
@@ -450,13 +529,13 @@ const faqs = [
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 8vw, 104px);
+    padding-block: clamp(38px, 6vw, 72px) clamp(64px, 8vw, 104px);
   }
 
   .hero::before {
     content: '';
     position: absolute;
-    inset: -20% -10% auto auto;
+    inset: -18% -8% auto auto;
     width: 760px;
     height: 760px;
     border-radius: 50%;
@@ -464,8 +543,20 @@ const faqs = [
     pointer-events: none;
   }
 
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 10% auto auto -12%;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--sage) 55%, transparent), transparent);
+    pointer-events: none;
+  }
+
   .hero-grid {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
@@ -475,13 +566,13 @@ const faqs = [
   .hero-copy {
     min-width: 0;
     display: grid;
-    gap: 26px;
+    gap: 24px;
   }
 
   .hero h1 {
-    font-size: clamp(36px, 5vw, 66px);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    font-size: clamp(35px, 4.8vw, 62px);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
   }
 
   .hero h1 span {
@@ -492,7 +583,7 @@ const faqs = [
   .lead {
     max-width: 34em;
     color: var(--ink-2);
-    font-size: clamp(17px, 1.6vw, 19px);
+    font-size: clamp(16.5px, 1.55vw, 18.5px);
   }
 
   .hero-actions {
@@ -504,7 +595,7 @@ const faqs = [
   .hero-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 22px;
+    gap: 8px 20px;
     font-size: 14px;
   }
 
@@ -516,31 +607,45 @@ const faqs = [
 
   .hero-visual {
     position: relative;
-    height: 620px;
+    height: 610px;
   }
 
-  .hero-photo {
+  .hero-atelier {
     position: absolute;
-    top: 10px;
+    top: 16px;
     right: 0;
-    width: 64%;
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow);
+    width: 76%;
+    padding: 9px 9px 18px;
+    border-radius: var(--radius-lg);
+    rotate: 2deg;
   }
 
-  .hero-photo :global(img) {
+  .hero-washi {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 72px;
+    height: 16px;
+    translate: -50% 0;
+    rotate: -4deg;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--clay-soft) 88%, #fff);
+    border: 1px solid color-mix(in srgb, var(--clay) 24%, transparent);
+    opacity: 0.9;
+  }
+
+  .hero-atelier :global(img) {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 13px;
   }
 
   :global(.hero-phone) {
     position: absolute !important;
     left: 2%;
     bottom: 0;
-    rotate: -4deg;
+    rotate: -3.5deg;
   }
 
   .float-card {
@@ -549,7 +654,8 @@ const faqs = [
     gap: 10px;
     padding: 14px 16px;
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--card) 88%, transparent);
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    border: 1px solid var(--line);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--shadow);
@@ -571,14 +677,14 @@ const faqs = [
   }
 
   .float-card.tags {
-    right: 6%;
-    bottom: 8px;
-    width: 236px;
+    right: 3%;
+    bottom: 14px;
+    width: 242px;
   }
 
   .float-card.views {
-    top: 7%;
-    right: -3%;
+    top: 52%;
+    right: -2%;
     grid-auto-flow: column;
     align-items: end;
     gap: 6px;
@@ -586,8 +692,8 @@ const faqs = [
   }
 
   .float-card.views :global(img) {
-    width: 46px;
-    height: 62px;
+    width: 44px;
+    height: 60px;
     object-fit: cover;
     border-radius: 8px;
   }
@@ -604,7 +710,7 @@ const faqs = [
       grid-template-columns: minmax(0, 1fr);
     }
     .hero-visual {
-      height: 560px;
+      height: 550px;
       max-width: 560px;
       width: 100%;
       margin-inline: auto;
@@ -613,17 +719,172 @@ const faqs = [
 
   @media (max-width: 520px) {
     .hero-visual {
-      height: 470px;
+      height: 460px;
+    }
+    .hero-atelier {
+      width: 84%;
+      top: 8px;
     }
     :global(.hero-phone) {
-      --phone-w: 200px !important;
+      --phone-w: 196px !important;
     }
     .float-card.tags {
-      width: 200px;
-      bottom: 24px;
+      width: 198px;
+      right: 0;
+      bottom: 18px;
+      padding: 11px 12px;
     }
     .float-card.views {
       display: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------- v2.0 亮点三联画册 */
+  .atelier-highlights {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--paper-2) 65%, var(--paper)) 0%, var(--paper) 100%);
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 28px);
+  }
+
+  .hl-card {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: clamp(20px, 2.6vw, 28px);
+  }
+
+  .hl-art {
+    position: relative;
+    padding: 7px 7px 13px;
+  }
+
+  .hl-art :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+
+  .hl-tape {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 58px;
+    height: 13px;
+    translate: -50% 0;
+    border-radius: 2px;
+    opacity: 0.88;
+  }
+
+  .tape-rose {
+    rotate: -4deg;
+    background: color-mix(in srgb, var(--clay-soft) 90%, #fff);
+    border: 1px solid color-mix(in srgb, var(--clay) 25%, transparent);
+  }
+
+  .tape-sage {
+    rotate: 3.5deg;
+    background: color-mix(in srgb, var(--sage) 90%, #fff);
+    border: 1px solid color-mix(in srgb, var(--sage-ink) 22%, transparent);
+  }
+
+  .hl-body {
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .hl-body .chip {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    padding: 4px 12px;
+    line-height: 1.35;
+  }
+
+  .hl-body h3 {
+    font-size: 20px;
+  }
+
+  .hl-body p {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .wizard-preview {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--amber-soft) 46%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--amber) 32%, var(--line));
+  }
+
+  .wp-step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .wp-step div {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .wp-step strong {
+    font-size: 13.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .wp-step span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .wp-num {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--clay-soft);
+    color: var(--clay-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .wp-done {
+    border-color: color-mix(in srgb, var(--sage-ink) 32%, var(--line));
+    background: color-mix(in srgb, var(--sage) 45%, var(--card));
+  }
+
+  .wp-done .wp-num {
+    background: var(--sage);
+    color: var(--sage-ink);
+  }
+
+  @media (max-width: 960px) {
+    .hl-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -648,6 +909,7 @@ const faqs = [
   }
 
   .feature-copy {
+    min-width: 0;
     display: grid;
     gap: 20px;
   }
@@ -740,10 +1002,11 @@ const faqs = [
     bottom: 12%;
     display: grid;
     gap: 6px;
-    width: 230px;
+    width: 232px;
     padding: 18px;
     border-radius: var(--radius);
     background: var(--card);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow);
     font-size: 13px;
   }
@@ -774,8 +1037,6 @@ const faqs = [
     .feature-visual {
       padding: 32px 16px;
       min-height: 0;
-    }
-    .feature-visual {
       min-width: 0;
       gap: 12px;
     }
@@ -809,6 +1070,7 @@ const faqs = [
     padding: clamp(24px, 4vw, 48px);
     border-radius: var(--radius-xl);
     background: var(--card);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
   }
 
@@ -869,7 +1131,7 @@ const faqs = [
     border-radius: 50%;
     background: var(--clay);
     color: var(--on-clay);
-    box-shadow: 0 12px 24px -12px rgb(184 90 53 / 0.9);
+    box-shadow: 0 12px 24px -12px rgb(184 93 111 / 0.85);
   }
 
   .flow-views {
@@ -1018,7 +1280,7 @@ const faqs = [
 
   .providers > div {
     display: grid;
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: 118px 1fr;
     align-items: start;
     gap: 16px;
   }
@@ -1114,7 +1376,6 @@ const faqs = [
     scale: var(--p, 0) 1;
   }
 
-  /* 脚本接管后：固定在顶栏下方，高度为一屏，截图大小随屏幕高度调整 */
   .screens.hs-on {
     padding-top: clamp(24px, 4vw, 48px);
   }
@@ -1141,6 +1402,10 @@ const faqs = [
 
   .screens.hs-on .hs-progress {
     display: block;
+  }
+
+  .star-section {
+    padding-block: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 40px);
   }
 
   /* ---------------------------------------------------------------- 最近更新 */
@@ -1177,6 +1442,7 @@ const faqs = [
     padding: 22px 26px;
     border-radius: var(--radius-lg);
     background: var(--card);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
     transition:
       translate 0.25s ease,
@@ -1284,8 +1550,8 @@ const faqs = [
     gap: clamp(28px, 5vw, 64px);
     padding: clamp(32px, 5vw, 56px);
     border-radius: var(--radius-xl);
-    background: #2a2522;
-    color: #f6efe8;
+    background: linear-gradient(135deg, #2a2026 0%, #382731 100%);
+    color: #f8eff2;
   }
 
   .cta-photo {
@@ -1305,31 +1571,32 @@ const faqs = [
   }
 
   .cta-copy {
+    min-width: 0;
     display: grid;
     gap: 18px;
   }
 
   .cta-copy h2 {
-    font-size: clamp(30px, 4.4vw, 52px);
+    font-size: clamp(28px, 4.2vw, 48px);
   }
 
   .cta-copy p {
-    color: #cfc4b9;
+    color: #d8c7ce;
     font-size: 17px;
   }
 
   .cta-copy .btn-primary {
-    background: #c96a43;
-    color: #fffaf6;
+    background: #c8697c;
+    color: #fffafb;
   }
 
   .cta-copy .btn-primary:hover {
-    background: #d77b54;
+    background: #d7798c;
   }
 
   .on-dark {
-    color: #f6efe8;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    color: #f8eff2;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
   }
 
   .on-dark:hover {

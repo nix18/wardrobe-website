@@ -4,6 +4,7 @@ import ReleaseNotes from '../components/ReleaseNotes.astro'
 import Base from '../layouts/Base.astro'
 import Logo from '../components/Logo.astro'
 import Icon from '../components/Icon.astro'
+import StarGuideCard from '../components/StarGuideCard.astro'
 import { latest as latestRelease, downloadUrl, releaseUrl, formatSize, formatDate, apkName, releaseSummary } from '../lib/releases'
 
 const { t, base, locale, language } = translations(Astro.url.pathname)
@@ -12,20 +13,21 @@ const latest = await latestRelease()
 const v = latest.data.version
 ---
 
-<Base title={t("Download", "下载")} page="download" description={t("Download Wardrobe v{version} for Android 8.0 or later ({size}). Includes installation and verification instructions.", "下载小衣柜 v{version}（Android 8.0 及以上，{size}）。安装步骤与校验方法。", { version: v, size: formatSize(latest.data.size) })}>
+<Base title={t("Download", "下载")} page="download" description={t("Download Wardrobe v{version} for Android 8.0 or later ({size}). Includes installation and verification instructions.", "下载小衣柜 v{version}（Android 8.0 及以上，{size}）。3 步轻松安装与新手引导说明。", { version: v, size: formatSize(latest.data.size) })}>
   <section class="dl-hero">
     <div class="wrap">
       <span class="eyebrow">{t("Download", "下载")}</span>
       <h1>{t("Download Wardrobe", "下载小衣柜")}</h1>
-      <p class="muted">{t("For phones and tablets running Android 8.0 or later. Free to download, with your own AI provider.", "适用于 Android 8.0 及以上的手机与平板。免费，使用你自己的 AI 服务。")}</p>
+      <p class="muted">{t("For phones and tablets running Android 8.0 or later. Free, ad-free, and private on your phone.", "适用于 Android 8.0 及以上的手机与平板。免费无广告，照片私密保存在本机。")}</p>
 
-      <div class="latest card">
+      <div class="latest atelier-card">
         <div class="latest-main">
           <Logo size={64} />
           <div class="latest-info">
             <div class="latest-title">
               <h2>{t("Wardrobe", "小衣柜")} v{v}</h2>
               <span class="chip chip-clay">{t("Latest version", "最新版本")}</span>
+              <span class="chip chip-sage">{t("Ad-free & Local-first", "无广告 · 本机私密")}</span>
             </div>
             <p class="muted">
               <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date, locale)}</time> {t("", "发布")} · {formatSize(latest.data.size)} · Android 8.0+
@@ -52,25 +54,25 @@ const v = latest.data.version
   <section class="section-sm">
     <div class="wrap two-col">
       <div>
-        <h2 class="h-sm">{t("Installation", "安装步骤")}</h2>
+        <h2 class="h-sm">{t("3 Easy Steps to Move In", "3 步轻松搬进小衣柜")}</h2>
         <ol class="steps">
           <li>
-            <strong>{t("Download the APK", "下载安装包")}</strong>
-            <p>{t("Tap Download APK above in your phone’s browser. The file is named", "在手机浏览器中点击上方的“下载 APK”，文件名为")} <code>{apkName(v)}</code>{t(".", "。")}</p>
+            <strong>{t("Download the installer", "下载安装包")}</strong>
+            <p>{t("Tap Download APK above in your phone’s browser. The file is named", "在手机浏览器里点上方的「下载 APK」，下载好的文件名为")} <code>{apkName(v)}</code>{t(".", "。")}</p>
           </li>
           <li>
-            <strong>{t("Allow installation", "允许安装")}</strong>
-            <p>{t("Open the downloaded file. If prompted, allow your browser or file manager to install unknown apps, then tap Install.", "打开下载的文件，系统提示时允许浏览器或文件管理器“安装未知应用”，再点“安装”。")}</p>
+            <strong>{t("Allow browser installation (normal on Android)", "点开安装（遇到系统提示别慌哦）")}</strong>
+            <p>{t("Tap the downloaded file. Because it comes directly from our official website rather than an app store, Android may ask to “allow installing unknown apps”—toggle it on and tap Install.", "点开刚下载的文件。因为是从官网直装而非应用商店，安卓手机通常会询问是否「允许安装未知应用」——这是正常安全提示，放心打开开关点「继续安装」就好啦。")}</p>
           </li>
           <li>
-            <strong>{t("Set up an AI provider", "配置 AI 服务")}</strong>
-            <p>{t("Accept the privacy policy on first launch. Under Settings › AI Services, select a provider, enter your API key, and test the connection. For AI try-on, add an image generation provider as well.", "首次打开同意隐私政策后，在「设置 › AI 服务」选择服务商、填写 API Key，点“测试连接”。想用 AI 试穿，再添加一个图像生成服务。")}</p>
+            <strong>{t("Start organizing right away — or light up AI in 30s", "直接开逛手帐，或 30 秒点亮 AI 小助手")}</strong>
+            <p>{t("Lookbook collages and OOTD Card Flip work immediately with zero setup! Whenever you want auto-tagging or mirror try-on, open Profile › AI Services and follow the 30-second one-paste bundle card.", "打开即可免配置收衣服、翻手帐画册与玩「今日穿搭灵感翻牌」！想偷懒自动贴标签或试穿美照时，去「我的 › AI 服务」挑一张套餐卡一键粘贴钥匙，30 秒就配好啦。")}</p>
           </li>
         </ol>
       </div>
       <div>
-        <h2 class="h-sm">{t("Verify the APK", "校验安装包")}</h2>
-        <p class="muted">{t("Compare the downloaded file’s SHA-256 with the value above to verify its integrity.", "下载后可以核对 SHA-256，确认文件完整、没有被篡改：")}</p>
+        <h2 class="h-sm">{t("Optional: File Integrity Check", "进阶可选：校验安装包完整性")}</h2>
+        <p class="muted">{t("Tech-savvy friends can compare the file’s SHA-256 checksum with the value above:", "如果你习惯核对安装包指纹，可以用下面的命令比对上方的 SHA-256：")}</p>
         <pre><code><span class="muted"># Windows</span>
 certutil -hashfile {apkName(v)} SHA256
 <span class="muted"># macOS / Linux</span>
@@ -79,6 +81,12 @@ shasum -a 256 {apkName(v)}</code></pre>
           <Icon name="arrow" size={16} />
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <StarGuideCard compact />
     </div>
   </section>
 
@@ -106,7 +114,6 @@ shasum -a 256 {apkName(v)}</code></pre>
         label.textContent = button.dataset.copiedLabel ?? ''
         setTimeout(() => (label.textContent = button.dataset.copyLabel ?? ''), 1600)
       } catch {
-        // 不支持剪贴板时选中文字，便于手动复制
         const range = document.createRange()
         range.selectNodeContents(document.querySelector(button.dataset.copy!)!)
         getSelection()?.removeAllRanges()
@@ -141,7 +148,7 @@ shasum -a 256 {apkName(v)}</code></pre>
 
   .latest-main :global(svg) {
     border-radius: 18px;
-    box-shadow: 0 14px 28px -14px rgb(184 90 53 / 0.9);
+    box-shadow: 0 14px 28px -14px rgb(184 93 111 / 0.85);
   }
 
   .latest-info {
@@ -154,7 +161,16 @@ shasum -a 256 {apkName(v)}</code></pre>
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .latest-title .chip {
+    max-width: 100%;
+    height: auto;
+    min-height: 28px;
+    padding: 4px 11px;
+    white-space: normal;
+    line-height: 1.3;
   }
 
   .latest-title h2 {
@@ -216,7 +232,7 @@ shasum -a 256 {apkName(v)}</code></pre>
   }
 
   .section-sm {
-    padding-block: clamp(32px, 5vw, 56px);
+    padding-block: clamp(28px, 4.5vw, 52px);
   }
 
   .two-col {
@@ -282,8 +298,8 @@ shasum -a 256 {apkName(v)}</code></pre>
     padding: 20px 22px;
     overflow-x: auto;
     border-radius: var(--radius);
-    background: #24201d;
-    color: #f3ede6;
+    background: #241e24;
+    color: #f4ecf0;
     font: 14px/1.8 var(--mono);
   }
 
@@ -294,17 +310,14 @@ shasum -a 256 {apkName(v)}</code></pre>
   }
 
   pre .muted {
-    color: #9d9389;
-  }
-
-  .link {
-    color: var(--clay-ink);
+    color: #a496a0;
   }
 
   .link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    color: var(--clay-ink);
   }
 
   .notes {
@@ -318,7 +331,8 @@ shasum -a 256 {apkName(v)}</code></pre>
   }
 
   @media (max-width: 520px) {
-    .latest-main { gap: 16px; }
+    .latest { padding: 20px 16px; }
+    .latest-main { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .latest-title h2 { font-size: clamp(20px, 5.6vw, 26px); }
     .hash code { flex-basis: 100%; order: 1; }
   }

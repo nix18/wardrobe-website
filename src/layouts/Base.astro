@@ -3,7 +3,7 @@ import '../styles/global.css'
 import Logo from '../components/Logo.astro'
 import { languagePath, languages, type Language } from '../lib/language'
 import { translations } from '../lib/translate'
-import { latest, downloadUrl } from '../lib/releases'
+import { latest, downloadUrl, REPO_URL } from '../lib/releases'
 
 interface Props {
   title?: string
@@ -46,8 +46,8 @@ const nav = [
     <link rel="alternate" hreflang="x-default" href={new URL(languagePath(Astro.url.pathname, 'en'), Astro.site)} />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}icon-180.png`} />
-    <meta name="theme-color" content="#f5f0ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#181513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181418" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={fullTitle} />
@@ -99,6 +99,10 @@ const nav = [
             ))}
           </ul>
         </details>
+        <a class="header-star" href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label={t('Star on GitHub', '去 GitHub 点亮小星星')}>
+          <span aria-hidden="true">★</span>
+          <span>{t('Give a Star', '送颗小星星')}</span>
+        </a>
         <a class="btn btn-primary btn-sm header-cta" href={downloadUrl(release.data.version)} data-download>
           {t('Download', '下载')} v{release.data.version}
         </a>
@@ -134,6 +138,7 @@ const nav = [
           <div>
             <h3>{t('About', '关于')}</h3>
             <a href={`${base}privacy/`}>{t('Privacy policy', '隐私政策')}</a>
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">{t('GitHub · Star ☆', 'GitHub · 点亮小星星 ☆')}</a>
           </div>
         </div>
       </div>
@@ -211,7 +216,32 @@ const nav = [
 
   .brand :global(svg) {
     border-radius: 9px;
-    box-shadow: 0 6px 14px -8px rgb(184 90 53 / 0.9);
+    box-shadow: 0 6px 14px -8px rgb(184 93 111 / 0.85);
+  }
+
+  .header-star {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line));
+    color: var(--amber-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .header-star span:first-child {
+    color: var(--amber);
+  }
+
+  .header-star:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
   }
 
   nav {
@@ -301,7 +331,8 @@ const nav = [
       padding: 8px 10px;
       font-size: 14px;
     }
-    .header-cta {
+    .header-cta,
+    .header-star {
       display: none;
     }
   }
