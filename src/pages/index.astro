@@ -484,19 +484,39 @@ const faqs = [
   const track = section?.querySelector<HTMLElement>('.gallery-track')
   const bar = section?.querySelector<HTMLElement>('.hs-progress')
   if (section && sticky && track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    section.classList.add('hs-on')
+    let active = false
     let distance = 0
     let pinTop = 0
+    let measuring = false
     const update = () => {
+      if (!active) return
       const progress = distance > 0 ? Math.min(1, Math.max(0, (pinTop - section.getBoundingClientRect().top) / distance)) : 0
       track.style.transform = `translate3d(${(-progress * distance).toFixed(1)}px, 0, 0)`
       bar?.style.setProperty('--p', progress.toFixed(4))
     }
     const layout = () => {
-      distance = Math.max(0, track.scrollWidth - document.documentElement.clientWidth)
-      pinTop = parseFloat(getComputedStyle(sticky).top) || 0
-      section.style.height = `${sticky.offsetHeight + distance}px`
-      update()
+      if (measuring) return
+      measuring = true
+      try {
+        section.classList.add('hs-on')
+        distance = Math.max(0, track.scrollWidth - document.documentElement.clientWidth)
+        pinTop = parseFloat(getComputedStyle(sticky).top) || 0
+        const available = window.innerHeight - pinTop
+        // 视口高度过矮或浏览器大倍率缩放导致内容高过吸顶可视区时，自动退回原生纵向阅读+横向滑动，防止标题或说明被遮挡裁切
+        if (distance <= 0 || available < 460 || sticky.scrollHeight > available + 2) {
+          active = false
+          section.classList.remove('hs-on')
+          section.style.height = ''
+          track.style.transform = ''
+          bar?.style.setProperty('--p', '0')
+          return
+        }
+        active = true
+        section.style.height = `${sticky.offsetHeight + distance}px`
+        update()
+      } finally {
+        measuring = false
+      }
     }
     let queued = false
     addEventListener(
@@ -1335,6 +1355,11 @@ const faqs = [
   .screens {
     position: relative;
     padding-top: clamp(72px, 10vw, 128px);
+    scroll-margin-top: 72px;
+  }
+
+  .screens .section-head {
+    max-width: 780px;
   }
 
   .hs-sticky {
@@ -1398,7 +1423,7 @@ const faqs = [
   }
 
   .screens.hs-on {
-    padding-top: clamp(24px, 4vw, 48px);
+    padding-top: clamp(16px, 2.5vw, 32px);
   }
 
   .screens.hs-on .hs-sticky {
@@ -1406,19 +1431,52 @@ const faqs = [
     top: 72px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    height: calc(100svh - 72px);
-    padding-bottom: 0;
-    overflow: hidden;
+    justify-content: flex-start;
+    min-height: calc(100svh - 72px);
+    padding-block: clamp(16px, 2.6svh, 32px) clamp(14px, 2.2svh, 28px);
+    overflow-x: clip;
+  }
+
+  .screens.hs-on .hs-sticky > :first-child {
+    margin-top: auto;
+  }
+
+  .screens.hs-on .hs-sticky > :last-child {
+    margin-bottom: auto;
   }
 
   .screens.hs-on .section-head {
-    margin-bottom: clamp(16px, 3svh, 36px);
+    gap: clamp(8px, 1.3svh, 14px);
+    margin-bottom: clamp(10px, 1.8svh, 24px);
+  }
+
+  .screens.hs-on .section-head h2 {
+    font-size: clamp(24px, min(3.8vw, 4.3svh), 40px);
+  }
+
+  .screens.hs-on .section-head p {
+    font-size: clamp(14px, 1.9svh, 16.5px);
+    line-height: 1.62;
   }
 
   .screens.hs-on .gallery {
-    --phone-w: clamp(150px, calc((100svh - 430px) / 2.2), 250px);
+    --phone-w: clamp(128px, calc((100svh - 385px) / 2.42), 244px);
     overflow: visible;
+  }
+
+  .screens.hs-on .gallery-track {
+    padding-top: 6px;
+    padding-bottom: clamp(12px, 2svh, 22px);
+  }
+
+  .screens.hs-on .shot {
+    gap: clamp(8px, 1.4svh, 14px);
+  }
+
+  @media (max-width: 640px) {
+    .screens.hs-on .gallery {
+      --phone-w: clamp(124px, calc((100svh - 440px) / 2.42), 196px);
+    }
   }
 
   .screens.hs-on .hs-progress {
