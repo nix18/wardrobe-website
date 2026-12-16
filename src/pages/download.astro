@@ -4,6 +4,7 @@ import ReleaseNotes from '../components/ReleaseNotes.astro'
 import Base from '../layouts/Base.astro'
 import Logo from '../components/Logo.astro'
 import Icon from '../components/Icon.astro'
+import AiSetupGuide from '../components/AiSetupGuide.astro'
 import StarGuideCard from '../components/StarGuideCard.astro'
 import { latest as latestRelease, downloadUrl, releaseUrl, formatSize, formatDate, apkName, releaseSummary } from '../lib/releases'
 
@@ -14,7 +15,7 @@ const v = latest.data.version
 ---
 
 <Base title={t("Download", "下载")} page="download" description={t("Download Wardrobe v{version} for Android 8.0 or later ({size}). Includes installation and verification instructions.", "下载小衣柜 v{version}（Android 8.0 及以上，{size}）。3 步轻松安装与新手引导说明。", { version: v, size: formatSize(latest.data.size) })}>
-  <section class="dl-hero">
+  <section class="dl-hero subpage-wash">
     <div class="wrap">
       <span class="eyebrow">{t("Download", "下载")}</span>
       <h1>{t("Download Wardrobe", "下载小衣柜")}</h1>
@@ -27,7 +28,6 @@ const v = latest.data.version
             <div class="latest-title">
               <h2>{t("Wardrobe", "小衣柜")} v{v}</h2>
               <span class="chip chip-clay">{t("Latest version", "最新版本")}</span>
-              <span class="chip chip-sage">{t("Ad-free & Local-first", "无广告 · 本机私密")}</span>
             </div>
             <p class="muted">
               <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date, locale)}</time> {t("", "发布")} · {formatSize(latest.data.size)} · Android 8.0+
@@ -58,21 +58,21 @@ const v = latest.data.version
         <ol class="steps">
           <li>
             <strong>{t("Download the installer", "下载安装包")}</strong>
-            <p>{t("Tap Download APK above in your phone’s browser. The file is named", "在手机浏览器里点上方的「下载 APK」，下载好的文件名为")} <code>{apkName(v)}</code>{t(".", "。")}</p>
+            <p>{t("Tap Download APK above in your phone’s browser:", "在手机浏览器点上方「下载 APK」：")} <code>{apkName(v)}</code>{t(".", "。")}</p>
           </li>
           <li>
-            <strong>{t("Allow browser installation (normal on Android)", "点开安装（遇到系统提示别慌哦）")}</strong>
-            <p>{t("Tap the downloaded file. Because it comes directly from our official website rather than an app store, Android may ask to “allow installing unknown apps”—toggle it on and tap Install.", "点开刚下载的文件。因为是从官网直装而非应用商店，安卓手机通常会询问是否「允许安装未知应用」——这是正常安全提示，放心打开开关点「继续安装」就好啦。")}</p>
+            <strong>{t("Allow browser installation", "打开文件完成安装")}</strong>
+            <p>{t("If Android asks to allow installing from your browser, toggle it on and tap Install.", "若系统询问「允许安装未知应用」，打开开关点继续安装即可。")}</p>
           </li>
           <li>
-            <strong>{t("Start organizing right away — or light up AI in 30s", "直接开逛手帐，或 30 秒点亮 AI 小助手")}</strong>
-            <p>{t("Lookbook collages and OOTD Card Flip work immediately with zero setup! Whenever you want auto-tagging or mirror try-on, open Profile › AI Services and follow the 30-second one-paste bundle card.", "打开即可免配置收衣服、翻手帐画册与玩「今日穿搭灵感翻牌」！想偷懒自动贴标签或试穿美照时，去「我的 › AI 服务」挑一张套餐卡一键粘贴钥匙，30 秒就配好啦。")}</p>
+            <strong>{t("Use right away, or paste 1 AI key below", "免配置直接用，或按下方样例图点亮 AI")}</strong>
+            <p>{t("Lookbook and 3D Card Flip work immediately; copy any key below to unlock auto-tagging & try-on.", "手帐画册与灵感翻牌开箱即用；想自动认衣或试穿，照下方样例图复制一串钥匙即可。")}</p>
           </li>
         </ol>
       </div>
       <div>
         <h2 class="h-sm">{t("Optional: File Integrity Check", "进阶可选：校验安装包完整性")}</h2>
-        <p class="muted">{t("Tech-savvy friends can compare the file’s SHA-256 checksum with the value above:", "如果你习惯核对安装包指纹，可以用下面的命令比对上方的 SHA-256：")}</p>
+        <p class="muted">{t("Compare the file’s SHA-256 checksum with the value above:", "可用以下命令核对上方的 SHA-256 指纹：")}</p>
         <pre><code><span class="muted"># Windows</span>
 certutil -hashfile {apkName(v)} SHA256
 <span class="muted"># macOS / Linux</span>
@@ -83,6 +83,8 @@ shasum -a 256 {apkName(v)}</code></pre>
       </div>
     </div>
   </section>
+
+  <AiSetupGuide />
 
   <section class="section-sm">
     <div class="wrap">

@@ -1,0 +1,476 @@
+---
+import { Picture } from 'astro:assets'
+import { translations } from '../lib/translate'
+import Icon from './Icon.astro'
+import keyEnvelope from '../assets/illustrations/camellia-key-envelope.jpg'
+
+const { t } = translations(Astro.url.pathname)
+
+const providers = [
+  {
+    id: 'doubao',
+    open: true,
+    name: t('Doubao All-in-One · Volcengine Ark', '豆包全能包 · 火山方舟'),
+    tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
+    note: t('Free starter quota · Pay-as-you-go pennies per image', '新号送免费体验额度 · 按张计费几分钱'),
+    keyUrl: 'https://console.volcengine.com/ark/region:cn-beijing/apiKey',
+    keyHost: 'console.volcengine.com/ark/.../apiKey',
+    extraUrl: 'https://console.volcengine.com/ark/region:cn-beijing/openManagement',
+    extraLabel: t('2. Open Model Activation', '2. 打开模型开通页'),
+    docUrl: 'https://docs.volcengine.com/docs/ark/quick-start?lang=zh',
+    steps: [
+      {
+        title: t('Step 1 · Close popups & create key', '第 1 步 · 关掉浮窗，新建并复制钥匙'),
+        bad: t(' Promo popup × ', ' 活动弹窗 × '),
+        good: t('+ Create API Key → Copy', '+ 创建 API Key → 复制'),
+      },
+      {
+        title: t('Step 2 · Enable Vision & Seedream models', '第 2 步 · 开通页勾选视觉与生图模型'),
+        bad: t('Unactivated', '未开通'),
+        good: t('Doubao Vision + Seedream → Activate', '豆包视觉 + Seedream → 一键开通'),
+      },
+    ],
+  },
+  {
+    id: 'zhipu',
+    open: true,
+    name: t('Zhipu GLM · ¥0 Free Tagging & Stylist', '智谱清言 · 0 元免费认衣与灵感卡'),
+    tag: t('Free Tagging · Free Outfit Stylist', '长期免费识图 · 免费灵感搭配'),
+    note: t('GLM-4V-Flash is ¥0 free · Direct non-404 key console', 'GLM-4V-Flash 长期 0 元 · 已修复旧版 404 直达新页'),
+    keyUrl: 'https://open.bigmodel.cn/apikey/platform',
+    keyHost: 'open.bigmodel.cn/apikey/platform',
+    docUrl: 'https://docs.bigmodel.cn/cn/guide/start/quick-start',
+    steps: [
+      {
+        title: t('Step 1 · On mobile, switch below QR to SMS login', '第 1 步 · 手机打开时切换短信登录'),
+        bad: t('WeChat QR', '微信扫码'),
+        good: t('📱 Phone SMS Login', '📱 手机号登录'),
+      },
+      {
+        title: t('Step 2 · Pick Standard API Key (not Coding Plan)', '第 2 步 · 认准「标准 API Key」（勿选套餐页）'),
+        bad: t('Coding Plan', 'Coding Plan 套餐'),
+        good: t('Standard API Key → Create & Copy', '标准 API Key → 添加新密钥并复制'),
+      },
+    ],
+  },
+  {
+    id: 'qwen',
+    open: false,
+    name: t('Qwen All-in-One · Alibaba Cloud Bailian', '通义千问全能包 · 阿里云百炼'),
+    tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
+    note: t('Alipay sign-in · Generous newcomer quota', '支付宝快捷登录 · 新人免费额度充裕'),
+    keyUrl: 'https://bailian.console.aliyun.com/?tab=model#/api-key',
+    keyHost: 'bailian.console.aliyun.com/#/api-key',
+    docUrl: 'https://help.aliyun.com/zh/model-studio/get-api-key',
+    steps: [
+      {
+        title: t('Step 1 · Enable Desktop Site on mobile browser', '第 1 步 · 手机浏览器开启「桌面版网站」'),
+        bad: t('Mobile simplified view', '手机简版隐藏入口'),
+        good: t('Browser ⋮ → ✓ Desktop site', '浏览器菜单 ⋮ → ✓ 桌面版网站'),
+      },
+      {
+        title: t('Step 2 · Copy key immediately inside popup', '第 2 步 · 弹窗内立即点复制（关掉后不再显示）'),
+        bad: null,
+        good: t('Create API-KEY → Copy sk-...', '创建 API-KEY → 弹窗内立即复制 sk-...'),
+      },
+    ],
+  },
+  {
+    id: 'siliconflow',
+    open: false,
+    name: t('SiliconFlow · Starter Tagging & Search', '硅基流动 · 识图与搜索入门包'),
+    tag: t('Tagging · Stylist · Vector Search', '自动识图 · 灵感搭配 · 语义检索'),
+    note: t('Fast SMS sign-up with free starter credits', '手机号秒注册，注册即赠体验金'),
+    keyUrl: 'https://cloud.siliconflow.cn/me/account/ak',
+    keyHost: 'cloud.siliconflow.cn/me/account/ak',
+    docUrl: 'https://docs.siliconflow.cn/docs/userguide/quickstart',
+    steps: [
+      {
+        title: t('Create key & copy once before closing modal', '新建密钥并在弹窗里立刻复制（仅明文展示一次）'),
+        bad: null,
+        good: t('New API Key → Copy sk-...', '新建 API 密钥 → 立即复制 sk-...'),
+      },
+    ],
+  },
+  {
+    id: 'gemini',
+    open: false,
+    name: t('Google Gemini · Overseas All-in-One', 'Google Gemini · 海外全能包'),
+    tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
+    note: t('Requires Google account & overseas network', '适合海外网络环境，Google 账号一键开通'),
+    keyUrl: 'https://aistudio.google.com/apikey',
+    keyHost: 'aistudio.google.com/apikey',
+    docUrl: 'https://aistudio.google.com/docs/api-key',
+    steps: [
+      {
+        title: t('Create key in AI Studio & wait 30s before pasting', '创建钥匙后稍等约 30 秒生效，再回小衣柜一键粘贴'),
+        bad: null,
+        good: t('Create API key → Copy AIza...', 'Create API key → 复制 AIza...'),
+      },
+    ],
+  },
+]
+---
+
+<section id="ai-guide" class="section-sm ai-guide-section">
+  <div class="wrap">
+    <div class="guide-hero atelier-card reveal">
+      <div class="guide-copy">
+        <span class="eyebrow">{t('30-Sec Visual AI Guide', '30 秒傻瓜式图文点亮向导')}</span>
+        <h2>{t('Which button do I tap? Follow the sample cards', '点进去不知道按哪里？照着样例图戳就好')}</h2>
+        <p class="muted">
+          {
+            t(
+              'Every link below is verified live. Copy one key from any provider, then tap “Paste & Light Up” in Wardrobe › Profile › AI Services.',
+              '下方每个直达链接均已实测核对。任选一家复制一串钥匙，回到小衣柜「我的 › AI 服务」点「一键粘贴点亮」即可自动配齐。',
+            )
+          }
+        </p>
+      </div>
+      <div class="guide-art polaroid-box" aria-hidden="true">
+        <span class="guide-tape"></span>
+        <Picture src={keyEnvelope} alt="" widths={[240, 480]} sizes="180px" formats={['avif', 'webp']} />
+      </div>
+    </div>
+
+    <div class="guide-list">
+      {
+        providers.map((p) => (
+          <details class="guide-card card reveal" open={p.open}>
+            <summary>
+              <span class="gc-flower" aria-hidden="true">
+                <Icon name="camellia" size={18} />
+              </span>
+              <span class="gc-head">
+                <strong>{p.name}</strong>
+                <span class="gc-sub">{p.tag} · {p.note}</span>
+              </span>
+              <span class="gc-toggle" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="gc-body">
+              <div class="mock-grid">
+                {p.steps.map((s) => (
+                  <div class="console-mock">
+                    <div class="cm-bar" aria-hidden="true">
+                      <span class="cm-dots"><i></i><i></i><i></i></span>
+                      <span class="cm-host">{p.keyHost}</span>
+                    </div>
+                    <div class="cm-stage">
+                      <p class="cm-title">{s.title}</p>
+                      <div class="cm-ui" aria-hidden="true">
+                        {s.bad && <span class="cm-bad">{s.bad}</span>}
+                        <span class="cm-target">
+                          <span>{s.good}</span>
+                          <span class="cm-hand">👆</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="gc-actions">
+                <a class="btn btn-primary btn-sm" href={p.keyUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon name="key" size={15} />
+                  <span>{p.extraUrl ? t('1. Open Key Page', '1. 打开密钥页') : t('Open Key Page', '打开密钥页')}</span>
+                  <Icon name="external" size={14} />
+                </a>
+                {p.extraUrl && (
+                  <a class="btn btn-ghost btn-sm" href={p.extraUrl} target="_blank" rel="noopener noreferrer">
+                    <span>{p.extraLabel}</span>
+                    <Icon name="external" size={14} />
+                  </a>
+                )}
+                <a class="gc-doc" href={p.docUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{t('Official guide', '官方图文教程')}</span>
+                  <Icon name="external" size={13} />
+                </a>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-guide-section {
+    scroll-margin-top: 84px;
+  }
+
+  .guide-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 3.5vw, 40px);
+    padding: clamp(22px, 3.6vw, 36px);
+    margin-bottom: 18px;
+    background: linear-gradient(
+      135deg,
+      var(--card) 0%,
+      color-mix(in srgb, var(--clay-soft) 38%, var(--card)) 100%
+    );
+  }
+
+  .guide-copy {
+    min-width: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .guide-copy h2 {
+    font-size: clamp(22px, 3vw, 32px);
+  }
+
+  .guide-art {
+    position: relative;
+    width: 148px;
+    padding: 6px 6px 12px;
+    rotate: 2deg;
+  }
+
+  .guide-tape {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 52px;
+    height: 12px;
+    translate: -50% 0;
+    rotate: -4deg;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--clay-soft) 88%, #fff);
+    border: 1px solid color-mix(in srgb, var(--clay) 24%, transparent);
+  }
+
+  .guide-art :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .guide-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .guide-card {
+    min-width: 0;
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--clay) 20%, var(--line));
+  }
+
+  .guide-card summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .guide-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .gc-flower {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--clay-soft);
+    color: var(--clay);
+    flex-shrink: 0;
+  }
+
+  .gc-head {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .gc-head strong {
+    font-size: 16.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .gc-sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .gc-toggle {
+    color: var(--clay);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+    transition: rotate 0.22s ease;
+  }
+
+  .guide-card[open] .gc-toggle {
+    rotate: 45deg;
+  }
+
+  .gc-body {
+    display: grid;
+    gap: 16px;
+    padding: 0 20px 20px;
+    border-top: 1px dashed color-mix(in srgb, var(--clay) 22%, var(--line));
+    padding-top: 16px;
+  }
+
+  .mock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+
+  .console-mock {
+    min-width: 0;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--paper) 65%, var(--card));
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .cm-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cm-dots {
+    display: inline-flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .cm-dots i {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--clay) 45%, var(--line));
+  }
+
+  .cm-host {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 11px/1.3 var(--mono);
+    color: var(--muted);
+  }
+
+  .cm-stage {
+    display: grid;
+    gap: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  .cm-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .cm-ui {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cm-bad {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: line-through;
+    overflow-wrap: anywhere;
+  }
+
+  .cm-target {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--clay-soft);
+    border: 1.5px solid var(--clay);
+    color: var(--clay-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .cm-hand {
+    flex-shrink: 0;
+  }
+
+  .gc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gc-actions .btn {
+    height: auto;
+    min-height: 38px;
+    max-width: 100%;
+    padding: 7px 15px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .gc-doc {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    color: var(--clay-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .gc-doc:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 680px) {
+    .guide-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guide-art {
+      width: 124px;
+      rotate: 0deg;
+    }
+    .guide-card summary {
+      padding: 14px 14px;
+      gap: 10px;
+    }
+    .gc-body {
+      padding: 14px 14px 16px;
+    }
+  }
+</style>

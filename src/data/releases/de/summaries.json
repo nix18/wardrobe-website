@@ -18,5 +18,6 @@
   "1.0.7": "wardrobe und aktuelle Artikelfotos nach dem Backup-Import wiederhergestellt, wobei fehlende Miniaturansichten automatisch regeneriert wurden.",
   "1.0.8": "Die Virtuelle Anprobe-Ergebnisse behalten die Gesichtsidentität des Modells über alle Outfit-Änderungen hinweg bei, mit weniger Patches, Schatten und Verzerrungen.",
   "1.0.9": "Restaurierte Pose-Erstellung aus Fotos und Gesichtsverarbeitung. Die Bilderzeugung setzt sich nun im Hintergrund fort.",
-  "2.0.0": "Kamelien-Aquarell-Lookbook v2.0: KI-Outfit-Stylist (Outfits aus dem Schrank mit freier Einzelteil-Auswahl für KI-Anprobe), Atelierkatze „Rongrong“, Washi-Tape-Lookbook, 3D-Karten und 30-Sek.-KI-Assistent."
+  "2.0.0": "Kamelien-Aquarell-Lookbook v2.0: KI-Outfit-Stylist (Outfits aus dem Schrank mit freier Einzelteil-Auswahl für KI-Anprobe), Atelierkatze „Rongrong“, Washi-Tape-Lookbook, 3D-Karten und 30-Sek.-KI-Assistent.",
+  "2.0.1": "Kamelien-Feinschliff v2.0.1: Bebilderte 30-Sek.-KI-Einrichtung inkl. korrigiertem Zhipu-Link, durchsuch- und blätterbarer Anprobe-Verlauf, schlankere Texte sowie einheitliche Kamelien-Unterseiten."
 }

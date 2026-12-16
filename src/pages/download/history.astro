@@ -10,7 +10,7 @@ const [latest, ...older] = await releases()
 ---
 
 <Base title={t("Previous versions", "历史版本")} page="download" description={t("Past Wardrobe APKs and their checksums.", "小衣柜的历史版本安装包与校验值。")}>
-  <section class="head">
+  <section class="head subpage-wash">
     <div class="wrap">
       <span class="eyebrow">{t("Previous versions", "历史版本")}</span>
       <h1>{t("Previous versions", "历史版本")}</h1>
@@ -26,7 +26,7 @@ const [latest, ...older] = await releases()
       <ol>
         {
           older.map((r) => (
-            <li class="card">
+            <li class="card history-card">
               <div class="row">
                 <div class="info">
                   <h2>v{r.data.version}</h2>
@@ -84,8 +84,9 @@ const [latest, ...older] = await releases()
     list-style: none;
   }
 
-  li {
+  li.history-card {
     padding: 24px 28px;
+    border-color: color-mix(in srgb, var(--clay) 18%, var(--line));
   }
 
   .row {

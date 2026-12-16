@@ -13,6 +13,7 @@ import { screensFor } from '../lib/screens'
 import heroAtelier from '../assets/illustrations/hero-watercolor-atelier.jpg'
 import ootdCards from '../assets/illustrations/ootd-moodboard-cards.jpg'
 import emptyArmoire from '../assets/illustrations/empty-wardrobe.jpg'
+import keyEnvelope from '../assets/illustrations/camellia-key-envelope.jpg'
 import coat from '../assets/photos/coat.jpg'
 import dress from '../assets/photos/dress.jpg'
 import bag from '../assets/photos/bag.jpg'
@@ -53,8 +54,13 @@ const details = [
   { icon: 'tag', title: t("AI-generated labels", "合规水印标识"), text: t("AI images include a visible label and embedded metadata under GB 45438-2025.", "生成的试穿美照自带轻巧玻璃胶囊标识与隐式元数据，分享更安心。") },
 ] as const
 
-const chatProviders = [t("Doubao", "豆包"), t("Qwen", "通义千问"), t("Zhipu GLM", "智谱清言（含 0 元免费款）"), 'Gemini', t("SiliconFlow", "硅基流动"), 'DeepSeek', 'Kimi', 'OpenAI', 'Claude', 'OpenRouter', 'Ollama']
-const imageProviders = [t("Doubao Seedream", "豆包 Seedream"), t("Qwen Image", "通义千问图像"), t("Wanxiang", "通义万相"), t("Gemini Image", "Gemini 图像"), 'OpenAI gpt-image', 'OpenRouter']
+const starterBundles = [
+  t("Doubao All-in-One", "豆包全能包"),
+  t("Qwen Bailian", "通义千问百炼"),
+  t("Zhipu ¥0 Free Card", "智谱 0 元免费卡"),
+  t("SiliconFlow", "硅基流动"),
+  'Google Gemini',
+]
 
 const faqs = [
   {
@@ -175,33 +181,18 @@ const faqs = [
         </article>
 
         <article class="hl-card atelier-card hl-wizard reveal" style="--delay: .14s">
-          <div class="wizard-preview" aria-hidden="true">
-            <div class="wp-step">
-              <span class="wp-num">1</span>
-              <div>
-                <strong>{t("Pick a friendly bundle card", "挑一张顺眼的套餐卡")}</strong>
-                <span>{t("Doubao / Qwen / Gemini / ¥0 Free Zhipu", "豆包 / 千问 / Gemini / 智谱 0 元免费卡")}</span>
-              </div>
-            </div>
-            <div class="wp-step">
-              <span class="wp-num">2</span>
-              <div>
-                <strong>{t("Paste 1 key from clipboard", "点一下「一键粘贴」钥匙")}</strong>
-                <span>{t("No URLs, model IDs, or code needed", "免填网址、免选模型 ID、零技术黑话")}</span>
-              </div>
-            </div>
-            <div class="wp-step wp-done">
-              <span class="wp-num">✦</span>
-              <div>
-                <strong>{t("Auto-tagging & mirror ready!", "自动认衣服 + 试衣镜一次就位！")}</strong>
-                <span>{t("Encrypted safely on your phone", "钥匙仅在本机硬件加密保存")}</span>
-              </div>
-            </div>
+          <div class="hl-art polaroid-box">
+            <span class="hl-tape tape-amber" aria-hidden="true"></span>
+            <Picture src={keyEnvelope} alt={t("French camellia wax-sealed envelope with vintage key", "系着山茶花丝带的火漆信封与金色小钥匙水彩插画")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
           </div>
           <div class="hl-body">
-            <span class="chip chip-amber">{t("Zero Jargon · Beginner Friendly", "零技术门槛 · 小白 30 秒搞定")}</span>
-            <h3>{t("30-Sec One-Paste AI Concierge", "30 秒傻瓜式点亮向导")}</h3>
-            <p>{t("Never touched an API key before? Follow three plain-language steps and paste once—Wardrobe automatically wires up photo recognition, duplicate checks, and multi-piece try-on for you.", "从来没接触过配置也没关系：把复杂的接口参数全部藏进幕后，跟着 3 句大白话粘贴一次，自动认衣服、查重与多件试穿就替你全部分流配好啦。")}</p>
+            <span class="chip chip-amber">{t("Zero Jargon · Sample Guide", "零门槛 · 图文样例引导")}</span>
+            <h3>{t("30-Sec Illustrated AI Setup", "30 秒傻瓜式图文向导")}</h3>
+            <p>{t("Visual console mockups show the exact button to tap. Copy one key and paste once—tagging, stylist, and try-on are wired up automatically.", "自带控制台样例小图，手把手标出该点哪个按钮；复制一串钥匙一键粘贴，自动认衣、灵感搭配与试衣镜一次配齐。")}</p>
+            <a class="hl-link" href={`${base}download/#ai-guide`}>
+              <span>{t("View visual key guide", "查看图文样例开通指南")}</span>
+              <Icon name="arrow" size={16} />
+            </a>
           </div>
         </article>
       </div>
@@ -358,14 +349,16 @@ const faqs = [
       </div>
       <div class="providers reveal">
         <div>
-          <span class="providers-label">{t("Tagging and search", "支持识图助手")}</span>
-          <div class="chips">{chatProviders.map((p) => <span class="chip">{p}</span>)}</div>
+          <span class="providers-label">{t("1-Paste Bundles", "一键点亮套餐")}</span>
+          <div class="chips">
+            {starterBundles.map((p) => <span class="chip">{p}</span>)}
+            <span class="chip">+ OpenAI / Claude / Ollama</span>
+          </div>
         </div>
-        <div>
-          <span class="providers-label">{t("Image generation", "支持试衣生图")}</span>
-          <div class="chips">{imageProviders.map((p) => <span class="chip">{p}</span>)}</div>
-        </div>
-        <p class="muted small">{t("Beginners can activate recommended packs in 30 seconds; power users can also customize OpenAI / Anthropic / local Ollama endpoints and prompts.", "新手可用 30 秒向导一键配齐推荐套餐；进阶玩家同样支持自定义任意兼容接口与提示词模板。")}</p>
+        <p class="muted small">
+          {t("Follow our visual sample cards on the download page to activate in 30 seconds, or connect any custom endpoint.", "下载页附有 5 大平台图文样例小抄，30 秒即可一键点亮；进阶用户也可自由接入兼容接口。")}
+          <a class="inline-guide-link" href={`${base}download/#ai-guide`}>{t("See visual setup guide →", "查看图文点亮向导 →")}</a>
+        </p>
       </div>
     </div>
   </section>
@@ -794,6 +787,34 @@ const faqs = [
     rotate: 3.5deg;
     background: color-mix(in srgb, var(--sage) 90%, #fff);
     border: 1px solid color-mix(in srgb, var(--sage-ink) 22%, transparent);
+  }
+
+  .tape-amber {
+    rotate: -2.5deg;
+    background: color-mix(in srgb, var(--amber-soft) 92%, #fff);
+    border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
+  }
+
+  .hl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    color: var(--clay-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .hl-link:hover,
+  .inline-guide-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .inline-guide-link {
+    margin-left: 6px;
+    color: var(--clay-ink);
+    font-weight: 600;
   }
 
   .hl-body {
