@@ -19,23 +19,23 @@ const screenFormat = process.env.README_SCREEN_DIR ? 'png' : 'webp'
 if (!out) throw new Error('用法：node scripts/readme-images.mjs <输出目录> [网站桌面截图 网站手机截图]')
 mkdirSync(out, { recursive: true })
 
-const PAPER = '#F5F0EA'
-const INK = '#221E1A'
-const MUTED = '#847A70'
-const CLAY = '#B85A35'
+const PAPER = '#FBF8F4'
+const INK = '#251E22'
+const MUTED = '#8A7B82'
+const CLAY = '#B85D6F'
 const FONT = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif"
 
 /** 界面截图 → [文件名, 状态栏底色, 深色状态栏]，底色与截图顶部衔接（同 src/lib/screens.ts） */
 const SCREENS = {
-  wardrobe: ['wardrobe-light', '#F7F4F2'],
-  detail: ['garment-detail', '#F7F4F2'],
-  search: ['search', '#FFFFFF'],
-  tryOn: ['try-on', '#FFFFFF'],
-  me: ['me', '#F7F4F2'],
+  wardrobe: ['wardrobe-light', '#FCF6F3'],
+  detail: ['garment-detail', '#FFFEFC'],
+  search: ['search', '#FFFEFC'],
+  tryOn: ['try-on', '#FCF6F3'],
+  me: ['me', '#FCF6F3'],
   drawer: ['drawer', 'drawer'],
-  addSheet: ['add-sheet', '#A7A5A4'],
-  form: ['form', '#F7F4F2'],
-  dark: ['wardrobe-dark', '#120E0C', true],
+  addSheet: ['add-sheet', '#A9A5A7'],
+  form: ['form', '#FBF8F4'],
+  dark: ['wardrobe-dark', '#211A22', true],
   dynamic: ['wardrobe-dynamic', '#EEEDF4'],
 }
 
@@ -81,7 +81,7 @@ async function phone(key, W) {
   const status = svg(
     sw,
     barH,
-    `<defs><linearGradient id="d"><stop offset="0.769" stop-color="#FFFFFF"/><stop offset="0.769" stop-color="#A7A5A4"/></linearGradient></defs>
+    `<defs><linearGradient id="d"><stop offset="0.769" stop-color="#FCF6F3"/><stop offset="0.769" stop-color="#A9A5A7"/></linearGradient></defs>
     <rect width="${sw}" height="${barH}" fill="${fill}"/>
     <text x="${W * 0.085}" y="${barH / 2 + W * 0.018}" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="${W * 0.05}" fill="${color}">9:41</text>
     <rect x="${sw * 0.35}" y="${barH * 0.24}" width="${sw * 0.3}" height="${barH * 0.52}" rx="${barH * 0.26}" fill="#0C0B0A"/>

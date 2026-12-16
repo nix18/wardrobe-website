@@ -17,5 +17,6 @@
   "1.0.6": "Enlevez les tons de la peau et retirez les taches de couleur jaune-gris et les zones sombres autour du menton.",
   "1.0.7": "Restauré les photos wardrobe et recent-item après l'importation de sauvegarde, avec les vignettes manquantes régénérées automatiquement.",
   "1.0.8": "Les résultats Essayage virtuel conservent l'identité faciale du modèle à travers les changements de tenue, avec moins de patchs, d'ombres et de distorsions.",
-  "1.0.9": "La création de pose restaurée à partir de photos et de traitement du visage. La génération d'images se poursuit maintenant en arrière-plan."
+  "1.0.9": "La création de pose restaurée à partir de photos et de traitement du visage. La génération d'images se poursuit maintenant en arrière-plan.",
+  "2.0.0": "Refonte Carnet Aquarelle Camélia v2.0 : Styliste Tenues IA (sélection libre des pièces pour l’essayage IA), chat d’atelier « Rongrong », vue Carnet Washi Tape, cartes OOTD 3D et guide IA en 30 secondes."
 }

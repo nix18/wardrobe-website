@@ -1,4 +1,4 @@
-// 截图来自应用仓库的 Robolectric 测试。状态栏底色取自截图顶部。
+// 截图来自应用仓库的 Robolectric 测试。状态栏底色取自水彩衣帽间头图顶部衔接色。
 import type { ImageMetadata } from 'astro'
 import type { Language } from './language'
 
@@ -13,8 +13,10 @@ export interface Screen {
   dark?: boolean
 }
 
-const paper = '#F7F4F2'
-const scrim = '#A7A5A4'
+const washTop = '#FCF6F3'
+const cardTop = '#FFFEFC'
+const scrim = '#A9A5A7'
+const eveningTop = '#211A22'
 
 export function screensFor(language: Language) {
   const screen = (name: string, bar: string, dark = false): Screen => {
@@ -24,16 +26,16 @@ export function screensFor(language: Language) {
   }
 
   return {
-    wardrobe: screen('wardrobe-light', paper),
-    detail: screen('garment-detail', paper),
-    search: screen('search', '#FFFFFF'),
-    tryOn: screen('try-on', '#FFFFFF'),
-    me: screen('me', paper),
-    drawer: screen('drawer', `linear-gradient(90deg, #FFFFFF 0 76.9%, ${scrim} 76.9%)`),
+    wardrobe: screen('wardrobe-light', washTop),
+    detail: screen('garment-detail', cardTop),
+    search: screen('search', cardTop),
+    tryOn: screen('try-on', washTop),
+    me: screen('me', washTop),
+    drawer: screen('drawer', `linear-gradient(90deg, ${washTop} 0 76.9%, ${scrim} 76.9%)`),
     addSheet: screen('add-sheet', scrim),
     backgrounds: screen('backgrounds-light', scrim),
-    wardrobeDark: screen('wardrobe-dark', '#120E0C', true),
+    wardrobeDark: screen('wardrobe-dark', eveningTop, true),
     wardrobeDynamic: screen('wardrobe-dynamic', '#EEEDF4'),
-    meDark: screen('me-dark', '#120E0C', true),
+    meDark: screen('me-dark', eveningTop, true),
   }
 }
