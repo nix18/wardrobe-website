@@ -2,17 +2,44 @@
 import { Picture } from 'astro:assets'
 import { translations } from '../lib/translate'
 import Icon from './Icon.astro'
+import AiWalkthroughSvg, { type WalkthroughKind } from './AiWalkthroughSvg.astro'
 import keyEnvelope from '../assets/illustrations/camellia-key-envelope.jpg'
 
 const { t } = translations(Astro.url.pathname)
 
-const providers = [
+interface StepSpec {
+  title: string
+  bad: string | null
+  good: string
+  anim: WalkthroughKind
+}
+
+interface ProviderSpec {
+  id: string
+  open: boolean
+  name: string
+  tag: string
+  pricing: string
+  keyUrl: string
+  keyHost: string
+  keyLabel?: string
+  extraUrl?: string
+  extraLabel?: string
+  docUrl: string
+  baseUrl?: string
+  steps: StepSpec[]
+}
+
+const standardProviders: ProviderSpec[] = [
   {
     id: 'doubao',
     open: true,
     name: t('Doubao All-in-One · Volcengine Ark', '豆包全能包 · 火山方舟'),
     tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
-    note: t('Free starter quota · Pay-as-you-go pennies per image', '新号送免费体验额度 · 按张计费几分钱'),
+    pricing: t(
+      'Free: starter credits · Ref: ~¥0.002/tag, ~¥0.20–0.25/try-on (failed runs free)',
+      '免费：新人赠免费调用额度 · 参考价：识图约 ¥0.002/张，试穿约 ¥0.20~0.25/张（失败不扣费）',
+    ),
     keyUrl: 'https://console.volcengine.com/ark/region:cn-beijing/apiKey',
     keyHost: 'console.volcengine.com/ark/.../apiKey',
     extraUrl: 'https://console.volcengine.com/ark/region:cn-beijing/openManagement',
@@ -21,13 +48,15 @@ const providers = [
     steps: [
       {
         title: t('Step 1 · Close popups & create key', '第 1 步 · 关掉浮窗，新建并复制钥匙'),
-        bad: t(' Promo popup × ', ' 活动弹窗 × '),
+        bad: t('Promo popup ×', '活动弹窗 ×'),
         good: t('+ Create API Key → Copy', '+ 创建 API Key → 复制'),
+        anim: 'dismiss-popup',
       },
       {
         title: t('Step 2 · Enable Vision & Seedream models', '第 2 步 · 开通页勾选视觉与生图模型'),
         bad: t('Unactivated', '未开通'),
         good: t('Doubao Vision + Seedream → Activate', '豆包视觉 + Seedream → 一键开通'),
+        anim: 'toggle-models',
       },
     ],
   },
@@ -36,7 +65,10 @@ const providers = [
     open: true,
     name: t('Zhipu GLM · ¥0 Free Tagging & Stylist', '智谱清言 · 0 元免费认衣与灵感卡'),
     tag: t('Free Tagging · Free Outfit Stylist', '长期免费识图 · 免费灵感搭配'),
-    note: t('GLM-4V-Flash is ¥0 free · Direct non-404 key console', 'GLM-4V-Flash 长期 0 元 · 已修复旧版 404 直达新页'),
+    pricing: t(
+      'Free: GLM-4V-Flash ¥0 forever (1 concurrency) · Paid 4.6v ~¥1/M (no try-on)',
+      '免费：GLM-4V-Flash 长期 0 元（并发 1）· 进阶 4.6v 约 ¥1/百万 Token（不含试穿生图）',
+    ),
     keyUrl: 'https://open.bigmodel.cn/apikey/platform',
     keyHost: 'open.bigmodel.cn/apikey/platform',
     docUrl: 'https://docs.bigmodel.cn/cn/guide/start/quick-start',
@@ -45,11 +77,13 @@ const providers = [
         title: t('Step 1 · On mobile, switch below QR to SMS login', '第 1 步 · 手机打开时切换短信登录'),
         bad: t('WeChat QR', '微信扫码'),
         good: t('📱 Phone SMS Login', '📱 手机号登录'),
+        anim: 'login-sms',
       },
       {
         title: t('Step 2 · Pick Standard API Key (not Coding Plan)', '第 2 步 · 认准「标准 API Key」（勿选套餐页）'),
         bad: t('Coding Plan', 'Coding Plan 套餐'),
         good: t('Standard API Key → Create & Copy', '标准 API Key → 添加新密钥并复制'),
+        anim: 'key-tab-standard',
       },
     ],
   },
@@ -58,7 +92,10 @@ const providers = [
     open: false,
     name: t('Qwen All-in-One · Alibaba Cloud Bailian', '通义千问全能包 · 阿里云百炼'),
     tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
-    note: t('Alipay sign-in · Generous newcomer quota', '支付宝快捷登录 · 新人免费额度充裕'),
+    pricing: t(
+      'Free: 90-day 1M+ newcomer quota · Ref: ~¥0.003/tag, ~¥0.18–0.25/try-on',
+      '免费：支付宝/阿里云实名新客送 90 天百万级额度 · 参考价：识图约 ¥0.003/张，试穿约 ¥0.18~0.25/张',
+    ),
     keyUrl: 'https://bailian.console.aliyun.com/?tab=model#/api-key',
     keyHost: 'bailian.console.aliyun.com/#/api-key',
     docUrl: 'https://help.aliyun.com/zh/model-studio/get-api-key',
@@ -67,11 +104,13 @@ const providers = [
         title: t('Step 1 · Enable Desktop Site on mobile browser', '第 1 步 · 手机浏览器开启「桌面版网站」'),
         bad: t('Mobile simplified view', '手机简版隐藏入口'),
         good: t('Browser ⋮ → ✓ Desktop site', '浏览器菜单 ⋮ → ✓ 桌面版网站'),
+        anim: 'desktop-mode',
       },
       {
         title: t('Step 2 · Copy key immediately inside popup', '第 2 步 · 弹窗内立即点复制（关掉后不再显示）'),
         bad: null,
         good: t('Create API-KEY → Copy sk-...', '创建 API-KEY → 弹窗内立即复制 sk-...'),
+        anim: 'copy-once',
       },
     ],
   },
@@ -80,15 +119,25 @@ const providers = [
     open: false,
     name: t('SiliconFlow · Starter Tagging & Search', '硅基流动 · 识图与搜索入门包'),
     tag: t('Tagging · Stylist · Vector Search', '自动识图 · 灵感搭配 · 语义检索'),
-    note: t('Fast SMS sign-up with free starter credits', '手机号秒注册，注册即赠体验金'),
+    pricing: t(
+      'Free: ~¥14 signup bonus + free light models · Pay-as-you-go after (no try-on)',
+      '免费：手机号注册赠约 ¥14 体验金 + 多款免费轻量模型 · 超额按 Token 计费（不含试穿）',
+    ),
     keyUrl: 'https://cloud.siliconflow.cn/me/account/ak',
     keyHost: 'cloud.siliconflow.cn/me/account/ak',
     docUrl: 'https://docs.siliconflow.cn/docs/userguide/quickstart',
     steps: [
       {
-        title: t('Create key & copy once before closing modal', '新建密钥并在弹窗里立刻复制（仅明文展示一次）'),
+        title: t('Step 1 · Sign in fast with phone SMS code', '第 1 步 · 手机号短信验证码秒登录'),
+        bad: null,
+        good: t('+86 SMS → Sign In', '+86 手机号验证码 → 登录'),
+        anim: 'login-sms',
+      },
+      {
+        title: t('Step 2 · Create key & copy once before closing modal', '第 2 步 · 新建密钥并在弹窗内立刻复制'),
         bad: null,
         good: t('New API Key → Copy sk-...', '新建 API 密钥 → 立即复制 sk-...'),
+        anim: 'copy-once',
       },
     ],
   },
@@ -97,32 +146,191 @@ const providers = [
     open: false,
     name: t('Google Gemini · Overseas All-in-One', 'Google Gemini · 海外全能包'),
     tag: t('Tagging · Stylist · Try-On', '自动识图 · 灵感搭配 · 模特试穿'),
-    note: t('Requires Google account & overseas network', '适合海外网络环境，Google 账号一键开通'),
+    pricing: t(
+      'Free: daily Free Tier (no card) · Paid ref: ~$0.30/M input, ~$0.039/image',
+      '免费：Free Tier 每日免费配额（多数地区免绑卡）· 付费参考：约 $0.30/百万输入，生图约 $0.039/张',
+    ),
     keyUrl: 'https://aistudio.google.com/apikey',
     keyHost: 'aistudio.google.com/apikey',
-    docUrl: 'https://aistudio.google.com/docs/api-key',
+    docUrl: 'https://ai.google.dev/gemini-api/docs/api-key',
     steps: [
       {
-        title: t('Create key in AI Studio & wait 30s before pasting', '创建钥匙后稍等约 30 秒生效，再回小衣柜一键粘贴'),
+        title: t('Step 1 · Open AI Studio & create key', '第 1 步 · 海外网络打开 AI Studio 并新建钥匙'),
         bad: null,
-        good: t('Create API key → Copy AIza...', 'Create API key → 复制 AIza...'),
+        good: t('Get API key → Create API key', 'Get API key → Create API key'),
+        anim: 'studio-create',
+      },
+      {
+        title: t('Step 2 · Copy AIza key & wait ~30s to activate', '第 2 步 · 复制 AIza 钥匙，稍等约 30 秒生效'),
+        bad: null,
+        good: t('Copy AIzaSy... → Paste in Wardrobe', '复制 AIzaSy... → 回小衣柜一键粘贴'),
+        anim: 'copy-once',
+      },
+    ],
+  },
+]
+
+const tokenPlanProviders: ProviderSpec[] = [
+  {
+    id: 'doubao-plan',
+    open: true,
+    name: t('Volcengine Ark · Coding Plan', '火山方舟 · Coding Plan'),
+    tag: t('Tagging · Stylist · Plan Endpoint', '自动识图 · 灵感搭配 · 套餐专属通道'),
+    pricing: t(
+      'Plan: Lite ¥40/mo (1,200/5h) · Pro ¥200/mo (promo discounts apply; no try-on)',
+      '套餐价：Lite ¥40/月（1,200次/5h）· Pro ¥200/月（首购常有优惠，不含试穿生图）',
+    ),
+    keyUrl: 'https://console.volcengine.com/ark/region:cn-beijing/apiKey',
+    keyHost: 'ark.cn-beijing.volces.com/api/coding/v3',
+    extraUrl: 'https://www.volcengine.com/activity/codingplan',
+    extraLabel: t('Open Coding Plan Page', '去开通 Coding Plan'),
+    docUrl: 'https://www.volcengine.com/docs/82379/1925114',
+    baseUrl: 'https://ark.cn-beijing.volces.com/api/coding/v3',
+    steps: [
+      {
+        title: t('Step 1 · Subscribe to Ark Coding Plan (Lite / Pro)', '第 1 步 · 先在活动页订阅 Coding Plan（Lite / Pro）'),
+        bad: null,
+        good: t('Lite / Pro → Subscribe Plan', '选择 Lite / Pro → 立即订阅'),
+        anim: 'plan-subscribe',
+      },
+      {
+        title: t('Step 2 · Create & copy your dedicated Coding Plan API Key', '第 2 步 · 进入方舟 API Key 页创建套餐专属 Key'),
+        bad: null,
+        good: t('+ Create API Key → Copy UUID Key', '+ 创建 API Key → 复制专属密钥'),
+        anim: 'copy-once',
+      },
+    ],
+  },
+  {
+    id: 'qwen-plan',
+    open: true,
+    name: t('Alibaba Bailian · Coding Plan', '阿里云百炼 · Coding Plan'),
+    tag: t('Native Vision · sk-sp- Plan Key', '原生视觉 · sk-sp- 专属密钥'),
+    pricing: t(
+      'Plan: Pro ¥200/mo (~¥39.9 first-mo promo, 6,000/5h) · sk-sp- key only',
+      '套餐价：Pro ¥200/月（新客首月约 ¥39.9，每 5h 6,000 次）· 限 sk-sp- 专属 Key',
+    ),
+    keyUrl: 'https://bailian.console.aliyun.com/',
+    keyLabel: t('Open Bailian Console', '打开百炼控制台'),
+    keyHost: 'coding.dashscope.aliyuncs.com/v1',
+    docUrl: 'https://help.aliyun.com/zh/model-studio/coding-plan',
+    baseUrl: 'https://coding.dashscope.aliyuncs.com/v1',
+    steps: [
+      {
+        title: t('Step 1 · Open Coding Plan in Bailian (supports qwen3.7-plus vision)', '第 1 步 · 在百炼订阅页开通 Coding Plan（支持 qwen3.7-plus 识图）'),
+        bad: null,
+        good: t('Subscriptions → Coding Plan Pro', '订阅管理 → 开通 Coding Plan Pro'),
+        anim: 'plan-subscribe',
+      },
+      {
+        title: t('Step 2 · Create sk-sp- key inside Coding Plan (not standard sk-)', '第 2 步 · 在 Coding Plan 页面生成 sk-sp- Key（勿用普通按量 sk-）'),
+        bad: t('Standard sk- key', '普通按量 sk- Key'),
+        good: t('Coding Plan → Copy sk-sp-...', 'Coding Plan 专区 → 复制 sk-sp-...'),
+        anim: 'copy-once',
+      },
+    ],
+  },
+  {
+    id: 'zhipu-plan',
+    open: false,
+    name: t('Zhipu GLM · Coding Plan', '智谱 GLM · Coding Plan'),
+    tag: t('GLM-5.3-Flash Vision · 50% Off-Peak', 'GLM-5.3-Flash 视觉 · 闲时 5 折'),
+    pricing: t(
+      'Plan: Lite/Pro/Max monthly points (50% off-peak; pauses cleanly on limit)',
+      '套餐价：Lite/Pro/Max 积分包月（非高峰 5 折，耗尽自动等 5h 刷新不扣余额）',
+    ),
+    keyUrl: 'https://open.bigmodel.cn/apikey/platform',
+    keyHost: 'open.bigmodel.cn/api/coding/paas/v4',
+    extraUrl: 'https://www.bigmodel.cn/glm-coding',
+    extraLabel: t('Open GLM Coding Plan', '去开通 GLM Coding Plan'),
+    docUrl: 'https://docs.bigmodel.cn/cn/coding-plan/overview',
+    baseUrl: 'https://open.bigmodel.cn/api/coding/paas/v4',
+    steps: [
+      {
+        title: t('Step 1 · Subscribe to GLM Coding Plan on BigModel', '第 1 步 · 在智谱官网订阅 GLM Coding Plan'),
+        bad: null,
+        good: t('Subscribe GLM Plan → Lite / Pro / Max', '订阅 GLM Coding Plan → 选档位'),
+        anim: 'plan-subscribe',
+      },
+      {
+        title: t('Step 2 · Switch to the Coding Plan tab & create key', '第 2 步 · 务必切到「Coding Plan」标签页新建 Key'),
+        bad: t('Standard API Key', '标准 API Key'),
+        good: t('Coding Plan ✓ → + Add API Key', 'Coding Plan ✓ → + 添加新密钥'),
+        anim: 'key-tab-coding',
+      },
+    ],
+  },
+  {
+    id: 'minimax-plan',
+    open: false,
+    name: t('MiniMax · Token Plan / M Plan', 'MiniMax · Token Plan / M Plan'),
+    tag: t('M4 Multimodal · 5h Rolling Window', 'M4 原生多模态 · 5h 滚动刷新'),
+    pricing: t(
+      'Plan: CN from ~¥29/mo · Global ~$20–$120/mo (5h rolling; no try-on)',
+      '套餐价：国内版约 ¥29/月起 · 国际版约 $20~$120/月（5h 滚动刷新，不含试穿）',
+    ),
+    keyUrl: 'https://platform.minimaxi.com/user-center/basic-information/interface-key',
+    keyHost: 'api.minimaxi.com/v1 · api.minimax.io/v1',
+    docUrl: 'https://platform.minimaxi.com/docs/guides/quickstart',
+    baseUrl: 'https://api.minimaxi.com/v1 (Global: https://api.minimax.io/v1)',
+    steps: [
+      {
+        title: t('Step 1 · Sign in to MiniMax Console & enable M Plan', '第 1 步 · 登录 MiniMax 开放平台并开通 M Plan / 充值'),
+        bad: null,
+        good: t('M Plan → Interface Keys', 'M Plan → 接口密钥管理'),
+        anim: 'plan-subscribe',
+      },
+      {
+        title: t('Step 2 · Create & copy sk-cp- / key (use api.minimax.io/v1 globally)', '第 2 步 · 创建并立即复制 sk-cp- / 密钥（海外可改 api.minimax.io/v1）'),
+        bad: null,
+        good: t('+ Create Secret Key → Copy sk-cp-...', '+ 创建新的密钥 → 复制 sk-cp-...'),
+        anim: 'copy-once',
+      },
+    ],
+  },
+  {
+    id: 'tencent-plan',
+    open: false,
+    name: t('Tencent Cloud · TokenHub / Coding Plan', '腾讯云 · TokenHub / Coding Plan'),
+    tag: t('Multi-Model · sk-sp- / sk-tp- Key', '多模型聚合 · sk-sp- / sk-tp- 专属密钥'),
+    pricing: t(
+      'Plan: TokenHub tiers ~¥39–¥599/mo (sk-sp- Coding / sk-tp- Plan; no try-on)',
+      '套餐价：TokenHub 各档位约 ¥39~¥599/月（支持 sk-sp- / sk-tp-，不含试穿生图）',
+    ),
+    keyUrl: 'https://console.cloud.tencent.com/tokenhub',
+    keyLabel: t('Open TokenHub Console', '打开 TokenHub 控制台'),
+    keyHost: 'api.lkeap.cloud.tencent.com/coding/v3',
+    docUrl: 'https://cloud.tencent.com/document/product/1772',
+    baseUrl: 'https://api.lkeap.cloud.tencent.com/coding/v3 (sk-tp-: /plan/v3)',
+    steps: [
+      {
+        title: t('Step 1 · Enable Token / Coding Plan in Tencent Console', '第 1 步 · 在腾讯云大模型平台开通 Token / Coding Plan'),
+        bad: null,
+        good: t('Enable Token Plan → Lite / Pro', '开通 Token Plan → 选档位'),
+        anim: 'plan-subscribe',
+      },
+      {
+        title: t('Step 2 · Create & copy sk-sp- / sk-tp- Plan Key', '第 2 步 · 生成并复制 sk-sp- / sk-tp- 专属 Key'),
+        bad: t('Pay-as-you-go key', '常规按量 Key'),
+        good: t('+ Create Plan Key → Copy sk-sp- / sk-tp-', '+ 创建专属 Key → 复制 sk-sp- / sk-tp-'),
+        anim: 'copy-once',
       },
     ],
   },
 ]
 ---
 
-<section id="ai-guide" class="section-sm ai-guide-section">
+<section id="ai-guide" class="ai-guide-section">
   <div class="wrap">
     <div class="guide-hero atelier-card reveal">
       <div class="guide-copy">
-        <span class="eyebrow">{t('30-Sec Visual AI Guide', '30 秒傻瓜式图文点亮向导')}</span>
-        <h2>{t('Which button do I tap? Follow the sample cards', '点进去不知道按哪里？照着样例图戳就好')}</h2>
+        <span class="eyebrow">{t('30-Sec Animated AI Guide', '30 秒动态演示 · 傻瓜式点亮向导')}</span>
+        <h2>{t('Transparent pricing, animated steps & Token Plans', '资费透明、动态演示，还支持各大 Agent / Token Plan')}</h2>
         <p class="muted">
           {
             t(
-              'Every link below is verified live. Copy one key from any provider, then tap “Paste & Light Up” in Wardrobe › Profile › AI Services.',
-              '下方每个直达链接均已实测核对。任选一家复制一串钥匙，回到小衣柜「我的 › AI 服务」点「一键粘贴点亮」即可自动配齐。',
+              'Every official link and rate below is checked against live docs. Follow the animated cursor to copy one key, then paste it in Wardrobe › Profile › AI Services.',
+              '下方每个官网链接与参考资费均按官方文档细化核对。跟着动态光标复制一串钥匙，回到小衣柜「我的 › AI 服务」点「一键粘贴点亮」即可自动配齐。',
             )
           }
         </p>
@@ -133,70 +341,205 @@ const providers = [
       </div>
     </div>
 
-    <div class="guide-list">
-      {
-        providers.map((p) => (
-          <details class="guide-card card reveal" open={p.open}>
-            <summary>
-              <span class="gc-flower" aria-hidden="true">
-                <Icon name="camellia" size={18} />
-              </span>
-              <span class="gc-head">
-                <strong>{p.name}</strong>
-                <span class="gc-sub">{p.tag} · {p.note}</span>
-              </span>
-              <span class="gc-toggle" aria-hidden="true">+</span>
-            </summary>
+    <fieldset class="guide-switcher">
+      <legend class="visually-hidden">{t('Choose AI billing mode', '选择 AI 计费与套餐通道')}</legend>
+      <input
+        type="radio"
+        name="ai-guide-tab"
+        id="ai-tab-standard"
+        class="guide-radio"
+        aria-controls="ai-panel-standard"
+        checked
+      />
+      <input
+        type="radio"
+        name="ai-guide-tab"
+        id="ai-tab-plan"
+        class="guide-radio"
+        aria-controls="ai-panel-plan"
+      />
 
-            <div class="gc-body">
-              <div class="mock-grid">
-                {p.steps.map((s) => (
-                  <div class="console-mock">
-                    <div class="cm-bar" aria-hidden="true">
-                      <span class="cm-dots"><i></i><i></i><i></i></span>
-                      <span class="cm-host">{p.keyHost}</span>
-                    </div>
-                    <div class="cm-stage">
-                      <p class="cm-title">{s.title}</p>
-                      <div class="cm-ui" aria-hidden="true">
-                        {s.bad && <span class="cm-bad">{s.bad}</span>}
-                        <span class="cm-target">
-                          <span>{s.good}</span>
-                          <span class="cm-hand">👆</span>
-                        </span>
+      <div class="guide-tabbar">
+        <label for="ai-tab-standard" class="guide-tab guide-tab-std">
+          <Icon name="camellia" size={15} />
+          <span>{t('Pay-as-you-go / Free (5)', '按量 / 免费入门（5 家）')}</span>
+        </label>
+        <label for="ai-tab-plan" class="guide-tab guide-tab-pln">
+          <Icon name="key" size={15} />
+          <span>{t('Agent / Token Plan (5)', 'Agent / Token Plan（5 家）')}</span>
+          <span class="guide-tab-pill">{t('New', '新增')}</span>
+        </label>
+      </div>
+
+      <div id="ai-panel-standard" class="guide-panel guide-panel-std">
+        <div class="guide-list">
+          {
+            standardProviders.map((p) => (
+              <details class="guide-card card" open={p.open}>
+                <summary>
+                  <span class="gc-flower" aria-hidden="true">
+                    <Icon name="camellia" size={18} />
+                  </span>
+                  <span class="gc-head">
+                    <strong>{p.name}</strong>
+                    <span class="gc-sub">{p.tag}</span>
+                    <span class="gc-price">{p.pricing}</span>
+                  </span>
+                  <span class="gc-toggle" aria-hidden="true">+</span>
+                </summary>
+
+                <div class="gc-body">
+                  <div class="mock-grid">
+                    {p.steps.map((s) => (
+                      <div class="console-mock">
+                        <div class="cm-bar" aria-hidden="true">
+                          <span class="cm-dots"><i></i><i></i><i></i></span>
+                          <span class="cm-host">{p.keyHost}</span>
+                          <span class="cm-demo">{t('Demo', '动态演示')}</span>
+                        </div>
+                        <div class="cm-stage">
+                          <AiWalkthroughSvg kind={s.anim} />
+                          <p class="cm-title">{s.title}</p>
+                          <div class="cm-ui">
+                            {s.bad && <s class="cm-bad">{s.bad}</s>}
+                            <span class="cm-target">
+                              <span>{s.good}</span>
+                              <span class="cm-hand" aria-hidden="true">👆</span>
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    ))}
                   </div>
-                ))}
-              </div>
 
-              <div class="gc-actions">
-                <a class="btn btn-primary btn-sm" href={p.keyUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon name="key" size={15} />
-                  <span>{p.extraUrl ? t('1. Open Key Page', '1. 打开密钥页') : t('Open Key Page', '打开密钥页')}</span>
-                  <Icon name="external" size={14} />
-                </a>
-                {p.extraUrl && (
-                  <a class="btn btn-ghost btn-sm" href={p.extraUrl} target="_blank" rel="noopener noreferrer">
-                    <span>{p.extraLabel}</span>
-                    <Icon name="external" size={14} />
-                  </a>
-                )}
-                <a class="gc-doc" href={p.docUrl} target="_blank" rel="noopener noreferrer">
-                  <span>{t('Official guide', '官方图文教程')}</span>
-                  <Icon name="external" size={13} />
-                </a>
-              </div>
-            </div>
-          </details>
-        ))
+                  <div class="gc-actions">
+                    <a class="btn btn-primary btn-sm" href={p.keyUrl} target="_blank" rel="noopener noreferrer">
+                      <Icon name="key" size={15} />
+                      <span>{p.keyLabel ?? (p.extraUrl ? t('1. Open Key Page', '1. 打开密钥页') : t('Open Key Page', '打开密钥页'))}</span>
+                      <Icon name="external" size={14} />
+                    </a>
+                    {p.extraUrl && (
+                      <a class="btn btn-ghost btn-sm" href={p.extraUrl} target="_blank" rel="noopener noreferrer">
+                        <span>{p.extraLabel}</span>
+                        <Icon name="external" size={14} />
+                      </a>
+                    )}
+                    <a class="gc-doc" href={p.docUrl} target="_blank" rel="noopener noreferrer">
+                      <span>{t('Official guide', '官方图文教程')}</span>
+                      <Icon name="external" size={13} />
+                    </a>
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+
+      <div id="ai-panel-plan" class="guide-panel guide-panel-pln">
+        <div class="plan-scope-banner">
+          <Icon name="sparkle" size={16} />
+          <p>
+            {
+              t(
+                'Dedicated Coding / Token Plan endpoints cover interactive auto-tagging, photo dedupe & AI Stylist only (no try-on image generation; keys like sk-sp- are isolated from pay-as-you-go keys). Important: several vendors restrict Coding Plan keys to approved coding/agent tools — check your provider’s allowed-client terms first, or use Pay-as-you-go if restricted.',
+                '套餐专属通道仅覆盖个人交互式识图、查重与 AI 灵感搭配（不含模特试穿生图，且 sk-sp- 等套餐 Key 与按量 Key 严格隔离）。合规提醒：部分厂商将 Coding Plan 限定于指定编程/Agent 客户端，接入前请确认所购套餐的使用条款；若受限请优先选择左侧按量 / 免费入门包。',
+              )
+            }
+          </p>
+        </div>
+
+        <div class="guide-list">
+          {
+            tokenPlanProviders.map((p) => (
+              <details class="guide-card card" open={p.open}>
+                <summary>
+                  <span class="gc-flower gc-flower-plan" aria-hidden="true">
+                    <Icon name="key" size={18} />
+                  </span>
+                  <span class="gc-head">
+                    <strong>{p.name}</strong>
+                    <span class="gc-sub">{p.tag}</span>
+                    <span class="gc-price">{p.pricing}</span>
+                  </span>
+                  <span class="gc-toggle" aria-hidden="true">+</span>
+                </summary>
+
+                <div class="gc-body">
+                  {p.baseUrl && (
+                    <div class="gc-endpoint">
+                      <span>{t('Dedicated API Endpoint:', '专属接口地址：')}</span>
+                      <code>{p.baseUrl}</code>
+                    </div>
+                  )}
+
+                  <div class="mock-grid">
+                    {p.steps.map((s) => (
+                      <div class="console-mock">
+                        <div class="cm-bar" aria-hidden="true">
+                          <span class="cm-dots"><i></i><i></i><i></i></span>
+                          <span class="cm-host">{p.keyHost}</span>
+                          <span class="cm-demo">{t('Demo', '动态演示')}</span>
+                        </div>
+                        <div class="cm-stage">
+                          <AiWalkthroughSvg kind={s.anim} />
+                          <p class="cm-title">{s.title}</p>
+                          <div class="cm-ui">
+                            {s.bad && <s class="cm-bad">{s.bad}</s>}
+                            <span class="cm-target">
+                              <span>{s.good}</span>
+                              <span class="cm-hand" aria-hidden="true">👆</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div class="gc-actions">
+                    {p.extraUrl && (
+                      <a class="btn btn-primary btn-sm" href={p.extraUrl} target="_blank" rel="noopener noreferrer">
+                        <span>{p.extraLabel}</span>
+                        <Icon name="external" size={14} />
+                      </a>
+                    )}
+                    <a
+                      class={p.extraUrl ? 'btn btn-ghost btn-sm' : 'btn btn-primary btn-sm'}
+                      href={p.keyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="key" size={15} />
+                      <span>{p.keyLabel ?? t('Open Key Page', '打开密钥页')}</span>
+                      <Icon name="external" size={14} />
+                    </a>
+                    <a class="gc-doc" href={p.docUrl} target="_blank" rel="noopener noreferrer">
+                      <span>{t('Official guide', '官方图文教程')}</span>
+                      <Icon name="external" size={13} />
+                    </a>
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <p class="guide-disclaimer">
+      {
+        t(
+          'Reference rates are compiled from official public docs; check each provider console for live pricing, promos & quota policies.',
+          '参考资费整理自各平台官方公开计费文档，具体促销活动与实时单价请以各官网结算页为准。',
+        )
       }
-    </div>
+    </p>
   </div>
 </section>
 
 <style>
   .ai-guide-section {
+    padding-block: clamp(32px, 5vw, 56px);
     scroll-margin-top: 84px;
   }
 
@@ -240,7 +583,7 @@ const providers = [
     translate: -50% 0;
     rotate: -4deg;
     border-radius: 2px;
-    background: color-mix(in srgb, var(--clay-soft) 88%, #fff);
+    background: color-mix(in srgb, var(--clay-soft) 88%, var(--card));
     border: 1px solid color-mix(in srgb, var(--clay) 24%, transparent);
   }
 
@@ -250,6 +593,124 @@ const providers = [
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 10px;
+  }
+
+  .guide-switcher {
+    position: relative;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .guide-radio {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .guide-tabbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--clay) 22%, var(--line));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .guide-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .guide-tab :global(svg),
+  .gc-actions .btn :global(svg),
+  .gc-doc :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .guide-tab:hover {
+    color: var(--ink);
+  }
+
+  .guide-tab-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--amber-soft);
+    color: var(--amber-ink);
+  }
+
+  #ai-tab-standard:checked ~ .guide-tabbar .guide-tab-std,
+  #ai-tab-plan:checked ~ .guide-tabbar .guide-tab-pln {
+    background: var(--clay);
+    color: var(--on-clay);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--clay) 32%, transparent);
+  }
+
+  #ai-tab-plan:checked ~ .guide-tabbar .guide-tab-pln .guide-tab-pill {
+    background: var(--card);
+    color: var(--clay-ink);
+  }
+
+  #ai-tab-standard:focus-visible ~ .guide-tabbar .guide-tab-std,
+  #ai-tab-plan:focus-visible ~ .guide-tabbar .guide-tab-pln {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+  }
+
+  .guide-panel {
+    display: none;
+  }
+
+  #ai-tab-standard:checked ~ .guide-panel-std,
+  #ai-tab-plan:checked ~ .guide-panel-pln {
+    display: block;
+  }
+
+  .plan-scope-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    background: var(--amber-soft);
+    border: 1px solid color-mix(in srgb, var(--amber) 42%, var(--line));
+    color: var(--amber-ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .plan-scope-banner p {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
   .guide-list {
@@ -273,6 +734,11 @@ const providers = [
     list-style: none;
   }
 
+  .guide-card summary:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-lg);
+  }
+
   .guide-card summary::-webkit-details-marker {
     display: none;
   }
@@ -288,10 +754,15 @@ const providers = [
     flex-shrink: 0;
   }
 
+  .gc-flower-plan {
+    background: var(--amber-soft);
+    color: var(--amber-ink);
+  }
+
   .gc-head {
     min-width: 0;
     display: grid;
-    gap: 2px;
+    gap: 4px;
   }
 
   .gc-head strong {
@@ -300,8 +771,22 @@ const providers = [
   }
 
   .gc-sub {
-    color: var(--muted);
-    font-size: 13.5px;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .gc-price {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--amber-soft) 72%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--amber) 32%, var(--line));
+    color: var(--ink);
+    font-size: 12.5px;
     line-height: 1.45;
     overflow-wrap: anywhere;
   }
@@ -321,9 +806,27 @@ const providers = [
   .gc-body {
     display: grid;
     gap: 16px;
-    padding: 0 20px 20px;
+    padding: 16px 20px 20px;
     border-top: 1px dashed color-mix(in srgb, var(--clay) 22%, var(--line));
-    padding-top: 16px;
+  }
+
+  .gc-endpoint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--paper-2);
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  .gc-endpoint code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--clay-ink);
+    overflow-wrap: anywhere;
   }
 
   .mock-grid {
@@ -364,11 +867,19 @@ const providers = [
 
   .cm-host {
     min-width: 0;
+    flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     font: 11px/1.3 var(--mono);
-    color: var(--muted);
+    color: var(--ink-2);
+  }
+
+  .cm-demo {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--clay-ink);
   }
 
   .cm-stage {
@@ -398,7 +909,7 @@ const providers = [
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--paper-2);
-    color: var(--muted);
+    color: var(--ink-2);
     font-size: 12px;
     text-decoration: line-through;
     overflow-wrap: anywhere;
@@ -457,6 +968,21 @@ const providers = [
     text-underline-offset: 3px;
   }
 
+  .guide-disclaimer {
+    margin: 14px 4px 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .guide-tab,
+    .gc-toggle {
+      transition: none;
+    }
+  }
+
   @media (max-width: 680px) {
     .guide-hero {
       grid-template-columns: minmax(0, 1fr);
@@ -464,6 +990,15 @@ const providers = [
     .guide-art {
       width: 124px;
       rotate: 0deg;
+    }
+    .guide-tabbar {
+      border-radius: 18px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guide-tab {
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
     }
     .guide-card summary {
       padding: 14px 14px;

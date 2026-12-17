@@ -90,6 +90,43 @@ test.describe('mobile pages', () => {
       })
     }
   }
+
+  for (const [localePath, expectedPlan] of [
+    ['zh/download/', '阿里云百炼 · Coding Plan'],
+    ['de/download/', 'Alibaba Bailian · Coding Plan'],
+  ] as const) {
+    test(`320px ${localePath} AI setup guide switches tabs, expands all cards, supports keyboard & reduced-motion`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 844 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(localePath)
+      await settle(page)
+
+      // Expand every Standard provider card and confirm zero overflow
+      await page.locator('#ai-panel-standard details:not([open]) summary').evaluateAll(els =>
+        els.forEach(el => (el as HTMLElement).click()),
+      )
+      await settle(page)
+      await expect(page.locator('#ai-panel-standard .wk-svg').first()).toBeVisible()
+      await fitsViewport(page)
+
+      // Switch to Agent / Token Plan tab via keyboard arrow navigation on focused radio
+      await page.locator('#ai-tab-standard').focus()
+      await page.keyboard.press('ArrowRight')
+      await settle(page)
+      await expect(page.locator('#ai-panel-standard')).toBeHidden()
+      await expect(page.locator('#ai-panel-plan')).toBeVisible()
+
+      // Expand every Token Plan card and verify animated SVG, content, and zero 320px overflow
+      await page.locator('#ai-panel-plan details:not([open]) summary').evaluateAll(els =>
+        els.forEach(el => (el as HTMLElement).click()),
+      )
+      await settle(page)
+      await expect(page.locator('#ai-panel-plan .wk-svg').first()).toBeVisible()
+      await expect(page.locator('#ai-panel-plan')).toContainText(expectedPlan)
+      await expect(page.locator('#ai-panel-plan')).toContainText('sk-sp-')
+      await fitsViewport(page)
+    })
+  }
 })
 
 test.describe('desktop pages', () => {
