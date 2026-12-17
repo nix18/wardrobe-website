@@ -13,7 +13,7 @@ const W = 1200
 const H = 630
 const font = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif"
 const text = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <text x="176" y="203" font-family="${font}" font-size="38" font-weight="700" fill="#251E22">小衣柜 v2.1.0</text>
+  <text x="176" y="203" font-family="${font}" font-size="38" font-weight="700" fill="#251E22">小衣柜 v2.1.1</text>
   <text x="88" y="318" font-family="${font}" font-size="54" font-weight="700" fill="#251E22" letter-spacing="-1">每一件心爱的衣服，</text>
   <text x="88" y="392" font-family="${font}" font-size="54" font-weight="700" fill="#251E22" letter-spacing="-1">都值得温柔珍藏。</text>
   <text x="88" y="456" font-family="${font}" font-size="23" fill="#605359">拍照收纳 · AI 灵感搭配 · 多视角试衣镜</text>

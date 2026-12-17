@@ -1,0 +1,626 @@
+---
+export type WalkthroughKind =
+  | 'dismiss-popup'
+  | 'toggle-models'
+  | 'desktop-mode'
+  | 'copy-once'
+  | 'login-sms'
+  | 'key-tab-standard'
+  | 'key-tab-coding'
+  | 'plan-subscribe'
+  | 'studio-create'
+
+interface Props {
+  kind: WalkthroughKind
+}
+
+const { kind } = Astro.props
+---
+
+<div class={`wk-stage wk-${kind}`} aria-hidden="true">
+  <svg viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="wk-svg">
+    <rect x="0.5" y="0.5" width="259" height="75" rx="9.5" class="wk-canvas" />
+
+    {kind === 'dismiss-popup' && (
+      <g>
+        <rect x="6" y="7" width="52" height="62" rx="6" class="wk-card" />
+        <rect x="13" y="21" width="38" height="5" rx="2.5" class="wk-line-muted" />
+        <rect x="13" y="34" width="38" height="6" rx="3" class="wk-brand-soft" />
+        <rect x="68" y="16" width="90" height="24" rx="7" class="wk-cta-btn" />
+        <path d="M80 28h8M84 24v8" class="wk-brand-stroke" stroke-width="1.8" stroke-linecap="round" />
+        <rect x="94" y="25.5" width="52" height="5" rx="2.5" class="wk-brand-fill" />
+        <g class="wk-reveal-row">
+          <rect x="68" y="47" width="182" height="19" rx="6" class="wk-amber-soft" />
+          <rect x="78" y="54" width="92" height="5" rx="2.5" class="wk-amber-ink-fill" />
+          <path d="M236 51l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" class="wk-brand-fill" />
+        </g>
+        <g class="wk-popup-dismiss">
+          <rect x="166" y="8" width="84" height="46" rx="7" class="wk-card wk-stroke-muted" />
+          <rect x="175" y="26" width="54" height="5" rx="2.5" class="wk-line-muted" />
+          <rect x="175" y="36" width="38" height="4.5" rx="2.2" class="wk-line-muted" />
+          <path d="M237 14l6 6M243 14l-6 6" class="wk-brand-stroke" stroke-width="1.7" stroke-linecap="round" />
+        </g>
+        <circle cx="240" cy="17" r="4" class="wk-ripple wk-ripple-1" />
+        <circle cx="116" cy="28" r="4" class="wk-ripple wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-dismiss">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'toggle-models' && (
+      <g>
+        <rect x="8" y="8" width="244" height="27" rx="7" class="wk-card wk-stroke-muted" />
+        <circle cx="22" cy="21.5" r="4.5" class="wk-brand-fill" />
+        <rect x="34" y="19" width="112" height="5" rx="2.5" class="wk-line-muted" />
+        <rect x="208" y="14" width="32" height="15" rx="7.5" class="wk-switch-track wk-sw1" />
+        <circle cx="216" cy="21.5" r="5.5" fill="#fff" class="wk-switch-knob wk-knob1" />
+
+        <rect x="8" y="41" width="244" height="27" rx="7" class="wk-card wk-stroke-muted" />
+        <circle cx="22" cy="54.5" r="4.5" class="wk-amber-fill" />
+        <rect x="34" y="52" width="132" height="5" rx="2.5" class="wk-line-muted" />
+        <rect x="208" y="47" width="32" height="15" rx="7.5" class="wk-switch-track wk-sw2" />
+        <circle cx="216" cy="54.5" r="5.5" fill="#fff" class="wk-switch-knob wk-knob2" />
+
+        <circle cx="224" cy="21.5" r="4" class="wk-ripple wk-ripple-green wk-ripple-1" />
+        <circle cx="224" cy="54.5" r="4" class="wk-ripple wk-ripple-green wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-toggle">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'desktop-mode' && (
+      <g>
+        <rect x="8" y="7" width="244" height="16" rx="5" class="wk-card" />
+        <rect x="18" y="13" width="118" height="4.5" rx="2.2" class="wk-line-muted" />
+        <circle cx="240" cy="11.5" r="1.4" class="wk-brand-fill" />
+        <circle cx="240" cy="15" r="1.4" class="wk-brand-fill" />
+        <circle cx="240" cy="18.5" r="1.4" class="wk-brand-fill" />
+
+        <g class="wk-desk-side">
+          <rect x="8" y="28" width="56" height="41" rx="6" class="wk-brand-soft" />
+          <rect x="15" y="41" width="42" height="5" rx="2.5" class="wk-brand-fill" />
+        </g>
+        <rect x="70" y="28" width="84" height="41" rx="6" class="wk-card" />
+
+        <g class="wk-menu-open">
+          <rect x="160" y="28" width="92" height="41" rx="7" class="wk-card wk-stroke-brand" />
+          <rect x="170" y="37" width="50" height="4" rx="2" class="wk-line-muted" />
+          <rect x="170" y="49" width="11" height="11" rx="2.5" class="wk-check-box" />
+          <path d="M172.5 54.5l2 2.2 4-4.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="187" y="52" width="54" height="5" rx="2.5" class="wk-brand-fill" />
+        </g>
+
+        <circle cx="240" cy="15" r="4" class="wk-ripple wk-ripple-1" />
+        <circle cx="206" cy="54" r="4" class="wk-ripple wk-ripple-green wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-desktop">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'copy-once' && (
+      <g>
+        <rect x="10" y="21" width="58" height="34" rx="8" class="wk-cta-btn" />
+        <path d="M34 38h10M39 33v10" class="wk-brand-stroke" stroke-width="2" stroke-linecap="round" />
+
+        <g class="wk-key-modal">
+          <rect x="78" y="17" width="172" height="42" rx="9" class="wk-card wk-stroke-amber" />
+          <circle cx="96" cy="38" r="2.6" class="wk-line-muted" />
+          <circle cx="107" cy="38" r="2.6" class="wk-line-muted" />
+          <circle cx="118" cy="38" r="2.6" class="wk-line-muted" />
+          <circle cx="129" cy="38" r="2.6" class="wk-line-muted" />
+          <circle cx="140" cy="38" r="2.6" class="wk-line-muted" />
+          <circle cx="151" cy="38" r="2.6" class="wk-line-muted" />
+          <rect x="196" y="27" width="44" height="22" rx="6" class="wk-copy-btn" />
+          <rect x="211" y="33" width="9" height="9" rx="1.6" class="wk-on-brand-stroke" stroke-width="1.4" />
+          <rect x="215" y="36.5" width="8" height="8" rx="1.4" class="wk-on-brand-stroke" stroke-opacity="0.82" stroke-width="1.2" />
+        </g>
+
+        <g class="wk-fly-key">
+          <circle cx="184" cy="24" r="4.5" class="wk-amber-stroke" stroke-width="1.8" />
+          <path d="M188.5 24h10M195 24v3.2" class="wk-amber-stroke" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M204 16l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" class="wk-brand-fill" />
+        </g>
+
+        <circle cx="39" cy="38" r="4" class="wk-ripple wk-ripple-1" />
+        <circle cx="218" cy="38" r="4" class="wk-ripple wk-ripple-green wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-copy">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'login-sms' && (
+      <g>
+        <rect x="14" y="13" width="50" height="50" rx="7" class="wk-card wk-stroke-muted" />
+        <rect x="22" y="21" width="11" height="11" rx="2" class="wk-line-muted" />
+        <rect x="45" y="21" width="11" height="11" rx="2" class="wk-line-muted" />
+        <rect x="22" y="44" width="11" height="11" rx="2" class="wk-line-muted" />
+        <line x1="18" y1="17" x2="60" y2="59" class="wk-muted-stroke" stroke-width="2" stroke-linecap="round" />
+
+        <rect x="80" y="13" width="166" height="22" rx="11" class="wk-sms-tab" />
+        <rect x="96" y="21.5" width="96" height="5" rx="2.5" class="wk-sms-bar" />
+
+        <rect x="80" y="43" width="166" height="20" rx="6" class="wk-card wk-sms-input" />
+        <rect x="92" y="50.5" width="76" height="5" rx="2.5" class="wk-brand-soft" />
+
+        <circle cx="164" cy="24" r="4" class="wk-ripple wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-sms">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {(kind === 'key-tab-standard' || kind === 'key-tab-coding') && (
+      <g>
+        <rect
+          x="10"
+          y="10"
+          width="116"
+          height="22"
+          rx="7"
+          class={kind === 'key-tab-standard' ? 'wk-cta-btn' : 'wk-card wk-stroke-muted'}
+        />
+        <rect
+          x="22"
+          y="18.5"
+          width="92"
+          height="5"
+          rx="2.5"
+          class={kind === 'key-tab-standard' ? 'wk-brand-fill' : 'wk-line-muted'}
+        />
+        {kind === 'key-tab-coding' && (
+          <line x1="18" y1="21" x2="118" y2="21" class="wk-muted-stroke" stroke-width="1.6" stroke-linecap="round" />
+        )}
+
+        <rect
+          x="134"
+          y="10"
+          width="116"
+          height="22"
+          rx="7"
+          class={kind === 'key-tab-coding' ? 'wk-cta-btn' : 'wk-card wk-stroke-muted'}
+        />
+        <rect
+          x="146"
+          y="18.5"
+          width="92"
+          height="5"
+          rx="2.5"
+          class={kind === 'key-tab-coding' ? 'wk-brand-fill' : 'wk-line-muted'}
+        />
+        {kind === 'key-tab-standard' && (
+          <line x1="142" y1="21" x2="242" y2="21" class="wk-muted-stroke" stroke-width="1.6" stroke-linecap="round" />
+        )}
+
+        <rect x="10" y="42" width="110" height="23" rx="7" class="wk-cta-btn" />
+        <rect x="24" y="51" width="82" height="5" rx="2.5" class="wk-brand-fill" />
+
+        <g class="wk-reveal-row">
+          <rect x="128" y="42" width="122" height="23" rx="7" class="wk-amber-soft" />
+          <path d="M236 48l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" class="wk-brand-fill" />
+        </g>
+
+        <circle cx={kind === 'key-tab-coding' ? 192 : 68} cy="21" r="4" class="wk-ripple wk-ripple-1" />
+        <circle cx="65" cy="53" r="4" class="wk-ripple wk-ripple-2" />
+        <g class={`wk-cursor ${kind === 'key-tab-coding' ? 'wk-cursor-tab-right' : 'wk-cursor-tab-left'}`}>
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'plan-subscribe' && (
+      <g>
+        <rect x="10" y="10" width="60" height="56" rx="8" class="wk-card wk-stroke-muted" />
+        <rect x="18" y="21" width="44" height="5" rx="2.5" class="wk-line-muted" />
+        <rect x="18" y="33" width="32" height="4" rx="2" class="wk-line-muted" />
+
+        <rect x="78" y="10" width="64" height="56" rx="8" class="wk-cta-btn" />
+        <rect x="86" y="21" width="48" height="5" rx="2.5" class="wk-brand-fill" />
+        <rect x="86" y="33" width="36" height="4" rx="2" class="wk-brand-soft" />
+        <circle cx="131" cy="55" r="6" class="wk-plan-badge" />
+
+        <rect x="154" y="24" width="96" height="28" rx="8" class="wk-plan-key-btn" />
+        <circle cx="170" cy="38" r="4" class="wk-amber-stroke" stroke-width="1.6" />
+        <rect x="179" y="35.5" width="58" height="5" rx="2.5" class="wk-amber-ink-fill" />
+
+        <circle cx="110" cy="38" r="4" class="wk-ripple wk-ripple-green wk-ripple-1" />
+        <circle cx="202" cy="38" r="4" class="wk-ripple wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-plan">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+
+    {kind === 'studio-create' && (
+      <g>
+        <rect x="8" y="8" width="70" height="60" rx="7" class="wk-card wk-stroke-muted" />
+        <rect x="15" y="17" width="46" height="4.5" rx="2.2" class="wk-line-muted" />
+        <rect x="14" y="28" width="58" height="18" rx="6" class="wk-amber-soft wk-stroke-amber" />
+        <circle cx="25" cy="37" r="3.4" class="wk-amber-stroke" stroke-width="1.5" />
+        <rect x="33" y="34.8" width="32" height="4.5" rx="2.2" class="wk-amber-ink-fill" />
+
+        <rect x="90" y="14" width="158" height="24" rx="7" class="wk-cta-btn" />
+        <path d="M104 26h8M108 22v8" class="wk-brand-stroke" stroke-width="1.8" stroke-linecap="round" />
+        <rect x="119" y="23.5" width="84" height="5" rx="2.5" class="wk-brand-fill" />
+
+        <g class="wk-reveal-row">
+          <rect x="90" y="45" width="158" height="21" rx="6" class="wk-amber-soft" />
+          <rect x="100" y="53" width="84" height="5" rx="2.5" class="wk-amber-ink-fill" />
+          <path d="M234 50l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" class="wk-brand-fill" />
+        </g>
+
+        <circle cx="43" cy="37" r="4" class="wk-ripple wk-ripple-1" />
+        <circle cx="160" cy="26" r="4" class="wk-ripple wk-ripple-2" />
+        <g class="wk-cursor wk-cursor-studio">
+          <path d="M0 0l2.2 13.5 3.6-3.6 5.6-.6z" class="wk-cursor-shape" />
+        </g>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .wk-stage {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .wk-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .wk-canvas {
+    fill: color-mix(in srgb, var(--paper) 82%, var(--card));
+    stroke: var(--line);
+  }
+
+  .wk-card {
+    fill: var(--card);
+  }
+
+  .wk-stroke-muted {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .wk-stroke-brand {
+    stroke: color-mix(in srgb, var(--clay) 55%, var(--line));
+    stroke-width: 1.1;
+  }
+
+  .wk-stroke-amber {
+    stroke: color-mix(in srgb, var(--amber) 70%, var(--line));
+    stroke-width: 1.1;
+  }
+
+  .wk-line-muted {
+    fill: color-mix(in srgb, var(--muted) 34%, transparent);
+  }
+
+  .wk-muted-stroke {
+    stroke: color-mix(in srgb, var(--muted) 65%, transparent);
+  }
+
+  .wk-brand-fill {
+    fill: var(--clay);
+  }
+
+  .wk-brand-stroke {
+    stroke: var(--clay);
+  }
+
+  .wk-on-brand-stroke {
+    stroke: var(--on-clay);
+  }
+
+  .wk-brand-soft {
+    fill: var(--clay-soft);
+  }
+
+  .wk-amber-fill {
+    fill: var(--amber);
+  }
+
+  .wk-amber-ink-fill {
+    fill: var(--amber-ink);
+  }
+
+  .wk-amber-stroke {
+    stroke: var(--amber-ink);
+  }
+
+  .wk-amber-soft {
+    fill: var(--amber-soft);
+  }
+
+  .wk-cta-btn {
+    fill: var(--clay-soft);
+    stroke: var(--clay);
+    stroke-width: 1.2;
+  }
+
+  .wk-plan-key-btn {
+    fill: var(--amber-soft);
+    stroke: var(--amber);
+    stroke-width: 1.2;
+  }
+
+  .wk-plan-badge {
+    fill: #4f9a73;
+  }
+
+  .wk-switch-track {
+    fill: #4f9a73;
+  }
+
+  .wk-switch-knob {
+    transform: translateX(16px);
+  }
+
+  .wk-check-box {
+    fill: #4f9a73;
+  }
+
+  .wk-copy-btn {
+    fill: var(--clay);
+  }
+
+  .wk-sms-tab {
+    fill: var(--clay);
+  }
+
+  .wk-sms-bar {
+    fill: var(--on-clay);
+  }
+
+  .wk-sms-input {
+    stroke: var(--amber);
+    stroke-width: 1.2;
+  }
+
+  .wk-cursor-shape {
+    fill: var(--card);
+    stroke: var(--clay);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .wk-ripple {
+    fill: none;
+    stroke: var(--clay);
+    stroke-width: 1.6;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .wk-ripple-green {
+    stroke: #4f9a73;
+  }
+
+  /* 静态默认位置（reduced-motion 同样清晰可读） */
+  .wk-cursor-dismiss { transform: translate(116px, 28px); }
+  .wk-cursor-toggle { transform: translate(224px, 54px); }
+  .wk-cursor-desktop { transform: translate(206px, 54px); }
+  .wk-cursor-copy { transform: translate(218px, 38px); }
+  .wk-cursor-sms { transform: translate(164px, 24px); }
+  .wk-cursor-tab-left { transform: translate(65px, 53px); }
+  .wk-cursor-tab-right { transform: translate(65px, 53px); }
+  .wk-cursor-plan { transform: translate(202px, 38px); }
+  .wk-cursor-studio { transform: translate(160px, 26px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wk-popup-dismiss {
+      opacity: 0.16;
+      transform-box: view-box;
+      transform-origin: 250px 8px;
+      transform: scale(0.76);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wk-popup-dismiss {
+      transform-box: view-box;
+      transform-origin: 250px 8px;
+      animation: wk-popup-out 3.6s ease-in-out infinite;
+    }
+
+    .wk-reveal-row {
+      animation: wk-reveal 3.6s ease-in-out infinite;
+    }
+
+    .wk-ripple-1 {
+      animation: wk-ring-1 3.6s ease-out infinite;
+    }
+
+    .wk-ripple-2 {
+      animation: wk-ring-2 3.6s ease-out infinite;
+    }
+
+    .wk-cursor-dismiss {
+      animation: wk-cur-dismiss 3.6s ease-in-out infinite;
+    }
+
+    .wk-sw1 { animation: wk-sw-on-1 3.6s ease-in-out infinite; }
+    .wk-sw2 { animation: wk-sw-on-2 3.6s ease-in-out infinite; }
+    .wk-knob1 { animation: wk-knob-1 3.6s ease-in-out infinite; }
+    .wk-knob2 { animation: wk-knob-2 3.6s ease-in-out infinite; }
+    .wk-cursor-toggle { animation: wk-cur-toggle 3.6s ease-in-out infinite; }
+
+    .wk-menu-open {
+      transform-box: view-box;
+      transform-origin: 252px 28px;
+      animation: wk-menu-pop 3.6s ease-in-out infinite;
+    }
+    .wk-desk-side {
+      animation: wk-reveal 3.6s ease-in-out infinite;
+    }
+    .wk-cursor-desktop {
+      animation: wk-cur-desktop 3.6s ease-in-out infinite;
+    }
+
+    .wk-key-modal {
+      animation: wk-modal-in 3.6s ease-in-out infinite;
+    }
+    .wk-fly-key {
+      animation: wk-key-fly 3.6s ease-out infinite;
+    }
+    .wk-cursor-copy {
+      animation: wk-cur-copy 3.6s ease-in-out infinite;
+    }
+
+    .wk-cursor-sms {
+      animation: wk-cur-sms 3.6s ease-in-out infinite;
+    }
+    .wk-cursor-tab-left {
+      animation: wk-cur-tab-left 3.6s ease-in-out infinite;
+    }
+    .wk-cursor-tab-right {
+      animation: wk-cur-tab-right 3.6s ease-in-out infinite;
+    }
+    .wk-cursor-plan {
+      animation: wk-cur-plan 3.6s ease-in-out infinite;
+    }
+    .wk-cursor-studio {
+      animation: wk-cur-studio 3.6s ease-in-out infinite;
+    }
+    .wk-plan-badge {
+      animation: wk-modal-in 3.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes wk-popup-out {
+    0%, 28% { opacity: 1; transform: scale(1); }
+    40%, 92% { opacity: 0; transform: scale(0.45); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes wk-reveal {
+    0%, 60% { opacity: 0; }
+    72%, 95% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes wk-modal-in {
+    0%, 24% { opacity: 0.12; }
+    38%, 94% { opacity: 1; }
+    100% { opacity: 0.12; }
+  }
+
+  @keyframes wk-menu-pop {
+    0%, 22% { opacity: 0; transform: scaleY(0.2); }
+    36%, 94% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(0.2); }
+  }
+
+  @keyframes wk-key-fly {
+    0%, 62% { opacity: 0; transform: translate(0, 12px); }
+    72% { opacity: 1; transform: translate(4px, 0); }
+    94% { opacity: 0; transform: translate(12px, -12px); }
+    100% { opacity: 0; transform: translate(0, 12px); }
+  }
+
+  @keyframes wk-ring-1 {
+    0%, 22% { opacity: 0; transform: scale(0.5); }
+    26% { opacity: 0.85; transform: scale(1); }
+    42%, 100% { opacity: 0; transform: scale(3.4); }
+  }
+
+  @keyframes wk-ring-2 {
+    0%, 58% { opacity: 0; transform: scale(0.5); }
+    62% { opacity: 0.85; transform: scale(1); }
+    78%, 100% { opacity: 0; transform: scale(3.4); }
+  }
+
+  @keyframes wk-cur-dismiss {
+    0% { transform: translate(140px, 56px); }
+    22%, 34% { transform: translate(240px, 17px); }
+    58%, 90% { transform: translate(116px, 28px); }
+    100% { transform: translate(140px, 56px); }
+  }
+
+  @keyframes wk-cur-toggle {
+    0% { transform: translate(110px, 60px); }
+    22%, 38% { transform: translate(224px, 21.5px); }
+    58%, 90% { transform: translate(224px, 54.5px); }
+    100% { transform: translate(110px, 60px); }
+  }
+
+  @keyframes wk-sw-on-1 {
+    0%, 26% { fill: var(--clay-soft); }
+    38%, 95% { fill: #4f9a73; }
+    100% { fill: var(--clay-soft); }
+  }
+
+  @keyframes wk-sw-on-2 {
+    0%, 60% { fill: var(--clay-soft); }
+    72%, 95% { fill: #4f9a73; }
+    100% { fill: var(--clay-soft); }
+  }
+
+  @keyframes wk-knob-1 {
+    0%, 26% { transform: translateX(0); }
+    38%, 95% { transform: translateX(16px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes wk-knob-2 {
+    0%, 60% { transform: translateX(0); }
+    72%, 95% { transform: translateX(16px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes wk-cur-desktop {
+    0% { transform: translate(118px, 56px); }
+    22%, 36% { transform: translate(240px, 15px); }
+    58%, 90% { transform: translate(206px, 54px); }
+    100% { transform: translate(118px, 56px); }
+  }
+
+  @keyframes wk-cur-copy {
+    0% { transform: translate(132px, 60px); }
+    22%, 34% { transform: translate(39px, 38px); }
+    58%, 90% { transform: translate(218px, 38px); }
+    100% { transform: translate(132px, 60px); }
+  }
+
+  @keyframes wk-cur-sms {
+    0%, 16% { transform: translate(39px, 38px); }
+    56%, 92% { transform: translate(164px, 24px); }
+    100% { transform: translate(39px, 38px); }
+  }
+
+  @keyframes wk-cur-tab-left {
+    0% { transform: translate(140px, 58px); }
+    22%, 36% { transform: translate(68px, 21px); }
+    58%, 90% { transform: translate(65px, 53px); }
+    100% { transform: translate(140px, 58px); }
+  }
+
+  @keyframes wk-cur-tab-right {
+    0% { transform: translate(140px, 58px); }
+    22%, 36% { transform: translate(192px, 21px); }
+    58%, 90% { transform: translate(65px, 53px); }
+    100% { transform: translate(140px, 58px); }
+  }
+
+  @keyframes wk-cur-plan {
+    0% { transform: translate(40px, 54px); }
+    22%, 38% { transform: translate(110px, 38px); }
+    58%, 90% { transform: translate(202px, 38px); }
+    100% { transform: translate(40px, 54px); }
+  }
+
+  @keyframes wk-cur-studio {
+    0% { transform: translate(110px, 58px); }
+    22%, 38% { transform: translate(43px, 37px); }
+    58%, 90% { transform: translate(160px, 26px); }
+    100% { transform: translate(110px, 58px); }
+  }
+</style>
