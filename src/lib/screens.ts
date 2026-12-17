@@ -28,7 +28,7 @@ export function screensFor(language: Language) {
   return {
     wardrobe: screen('wardrobe-light', washTop),
     detail: screen('garment-detail', cardTop),
-    search: screen('search', cardTop),
+    search: screen('search', washTop),
     tryOn: screen('try-on', washTop),
     me: screen('me', washTop),
     drawer: screen('drawer', `linear-gradient(90deg, ${washTop} 0 76.9%, ${scrim} 76.9%)`),

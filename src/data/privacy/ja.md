@@ -1,6 +1,6 @@
 # Wardrobeプライバシーポリシー
 
-最終更新日: 2018年11月5日\
+最終更新日: 2026年11月5日\
 オペレータ: ユジア・カン(独立開発者)\
 お問い合わせ: <span data-mail="kyj20167|gmail.com">kyj20167 [at] gmail.com</span>
 

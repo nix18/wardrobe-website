@@ -31,16 +31,16 @@ const latest = all[0]
 const v = latest.data.version
 
 const screens = [
-  { screen: shots.wardrobe, title: t("Wardrobe", "衣柜"), text: t("Two-column layout with photos in their original proportions", "水彩暖阳头图与双列相纸画廊，按原比例温柔陈列") },
+  { screen: shots.wardrobe, title: t("Wardrobe", "衣柜"), text: t("Two-column gallery with gentle breeze-swaying cards in original proportions", "双列相纸画廊按原比例陈列，卡贴随微风与指尖轻柔摇曳") },
   { screen: shots.detail, title: t("Garment details", "衣物详情"), text: t("Multiple photos, AI descriptions, and tags", "多图轮播、风格标签与精致水彩小吊牌档案") },
-  { screen: shots.search, title: t("Search", "搜索"), text: t("Tag filters and natural-language search", "日常口语找衣服，逛街前还能拍张照温柔查重") },
+  { screen: shots.search, title: t("Search", "搜索"), text: t("Stitched ribbon tabs, tag filters, natural-language search, and silk-loupe photo dedupe", "金线织带双模切换：日常口语找衣服，逛街买前还能丝带放大镜温柔查重") },
   { screen: shots.tryOn, title: t("AI try-on", "AI 试穿"), text: t("Models, garments, poses, backgrounds, and views", "专属模特、叠穿搭配、姿势影棚与正侧背三视图") },
-  { screen: shots.me, title: t("Profile", "我的"), text: t("A wardrobe overview and shortcuts", "手帐名片卡、和纸胶带近入拼贴条与常用入口") },
-  { screen: shots.drawer, title: t("Sidebar", "侧边栏"), text: t("Bulk import, categories, AI services, and sync", "绒绒猫迎接的衣帽间目录：导入、分类、助手与备份") },
+  { screen: shots.me, title: t("Profile", "我的"), text: t("Closet overview, swaying clothesline recent picks, and quick shortcuts", "衣橱名片卡、最近收录亚麻晾衣绳拍立得与常用入口") },
+  { screen: shots.drawer, title: t("Sidebar", "侧边栏"), text: t("Bulk import, categories, AI services, and sync with hanger-swing entrance", "绒绒猫挥爪迎接的衣帽间目录：衣架轻摆入场，收纳导入、分类与备份") },
   { screen: shots.addSheet, title: t("Add garments", "添加衣物"), text: t("Take a photo or import several from your gallery", "随手拍一张、相册挑细节，或一叠美图批量收进衣柜") },
   { screen: shots.backgrounds, title: t("Try-on backgrounds", "试穿背景"), text: t("Built-in studios and empty scenes extracted from photos", "内置柔光影棚，也可从喜欢的照片提取专属试衣空间") },
   { screen: shots.wardrobeDark, title: t("Dark mode", "深色模式"), text: t("The same design, easier on the eyes at night", "梳妆台暖夜灯散景氛围，睡前挑明天穿搭也不刺眼") },
-  { screen: shots.wardrobeDynamic, title: t("Wallpaper colors", "壁纸取色"), text: t("The interface follows your system colors", "整套手帐配色可随你的手机壁纸心情变换") },
+  { screen: shots.wardrobeDynamic, title: t("Wallpaper colors", "壁纸取色"), text: t("The whole closet palette adapts to your phone wallpaper", "整套小衣柜配色可随你的手机壁纸心情变换") },
   { screen: shots.meDark, title: t("Profile in dark mode", "我的 · 深色"), text: '' },
 ]
 
@@ -65,15 +65,15 @@ const starterBundles = [
 const faqs = [
   {
     q: t("Is Wardrobe free?", "小衣柜收费吗？有广告吗？"),
-    a: t("The app is completely free and ad-free. Manual organizing, Lookbook pages, and OOTD Card Flip work without any setup. Optional AI recognition and try-on use your chosen AI provider (several offer generous free tiers or ¥0 free recognition).", "小衣柜完全免费、无广告、免注册。手动收衣服、手帐画册视图和「今日穿搭灵感翻牌」装好就能直接玩；想要自动贴标签或试衣镜时，向导里也有长期 0 元免费识图卡或新人免费额度套餐可选。"),
+    a: t("The app is completely free and ad-free. Manual organizing, Collage Album view, and OOTD Card Flip work without any setup. Optional AI recognition and try-on use your chosen AI provider (several offer generous free tiers or ¥0 free recognition).", "小衣柜完全免费、无广告、免注册。手动收衣服、拼贴画册视图和「今日穿搭灵感翻牌」装好就能直接玩；想要自动贴标签或试衣镜时，向导里也有长期 0 元免费识图卡或新人免费额度套餐可选。"),
   },
   {
     q: t("I’m not tech-savvy — is AI hard to set up?", "我不太懂技术，配 AI 小助手会不会很复杂？"),
-    a: t("Not at all! v2.0 includes a 30-second guided setup built for beginners: pick a visual bundle card (like Doubao, Qwen, Gemini, or free Zhipu), follow 3 plain-language steps to copy one key, and tap Paste — tagging and try-on are wired up automatically.", "完全不用担心！v2.0 专门准备了「30 秒傻瓜式点亮向导」：挑一张顺眼的套餐卡（如豆包全能包、千问全能包或智谱 0 元免费认衣卡），跟着 3 句大白话点开官网复制一串钥匙，回来点「一键粘贴」就自动配好啦，不用懂任何技术词。"),
+    a: t("Not at all! Wardrobe includes a 30-second guided setup built for beginners: pick a visual bundle card (like Doubao, Qwen, Gemini, or free Zhipu), follow 3 plain-language steps to copy one key, and tap Paste — tagging and try-on are wired up automatically.", "完全不用担心！小衣柜专门准备了「30 秒傻瓜式点亮向导」：挑一张顺眼的套餐卡（如豆包全能包、千问全能包或智谱 0 元免费认衣卡），跟着 3 句大白话点开官网复制一串钥匙，回来点「一键粘贴」就自动配好啦，不用懂任何技术词。"),
   },
   {
     q: t("Are my photos uploaded?", "我的衣服和模特照片安全吗？会被上传吗？"),
-    a: t("Wardrobe has no app server of its own. All photos and outfit journals stay privately on your phone by default. Photos are sent only to the AI service you chose when tagging or trying on, or to your own cloud drive / ZIP backup when you back up.", "小衣柜没有自己的后台服务器，你的衣服和模特照片默认只安放在你自己的手机里，谁也看不到。只有在你点识图/试穿时发给你选的 AI 助手，或者由你自己打包 ZIP / 同步到自己的坚果云与网盘。"),
+    a: t("Wardrobe has no app server of its own. All photos and outfit records stay privately on your phone by default. Photos are sent only to the AI service you chose when tagging or trying on, or to your own cloud drive / ZIP backup when you back up.", "小衣柜没有自己的后台服务器，你的衣服和模特照片默认只安放在你自己的手机里，谁也看不到。只有在你点识图/试穿时发给你选的 AI 助手，或者由你自己打包 ZIP / 同步到自己的坚果云与网盘。"),
   },
   {
     q: t("How do I move my closet to a new phone?", "换新手机时怎么把衣柜搬过去？"),
@@ -91,13 +91,13 @@ const faqs = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow reveal">{t("Watercolor Lookbook & AI Fitting Mirror", "法式水彩穿搭手帐 · 私人试衣镜")}</span>
+        <span class="eyebrow reveal">{t("Smart Outfit Closet & AI Fitting Mirror", "灵动穿搭小衣柜 · AI 私人试衣镜")}</span>
         <h1 class="reveal" style="--delay: .05s">
           <span>{t("Your favorite clothes,", "每一件心爱的衣服，")}</span>
-          <span>{t("curated like a lookbook.", "都值得温柔珍藏。")}</span>
+          <span>{t("cherished in your cozy closet.", "都值得温柔珍藏。")}</span>
         </h1>
         <p class="lead reveal" style="--delay: .1s">
-          {t("Snap your clothes to auto-tag colors, seasons, and styles into a cozy watercolor lookbook. Let your AI Outfit Stylist curate multi-piece looks from your closet—freely check the pieces you want—and preview front, side, and back try-ons in your fitting mirror.", "拍下心爱的美衣，自动认出颜色、季节与风格收进水彩手帐画册；出门前让 AI 穿搭灵感师从衣柜搭出几套神仙组合，自由勾选心仪单品，一键走进试衣镜看看正面、侧面与背面的上身效果。")}
+          {t("Snap your clothes to auto-tag colors, seasons, and styles into a living closet with breeze-swaying cards and handmade collage albums. Let your AI Outfit Stylist curate multi-piece looks—freely check the pieces you want—and preview front, side, and back try-ons in your fitting mirror.", "拍下心爱的美衣，自动认出颜色、季节与风格收进会随微风轻晃的小衣柜与拼贴画册；出门前让 AI 穿搭灵感师从衣柜搭出几套神仙组合，自由勾选心仪单品，一键走进试衣镜看看正面、侧面与背面的上身效果。")}
         </p>
         <div class="hero-actions reveal" style="--delay: .15s">
           <a class="btn btn-primary" href={downloadUrl(v)} data-download>
@@ -112,7 +112,7 @@ const faqs = [
         </div>
         <p class="hero-meta muted reveal" style="--delay: .2s">
           <span><Icon name="phone" size={16} />{t("Android 8.0 or later", "Android 8.0 及以上")}</span>
-          <span><Icon name="shield" size={16} />{t("Private on your phone · Ad-free", "照片仅存本机 · 纯净无广告")}</span>
+          <span><Icon name="hanger" size={16} />{t("Gallery & Collage Album · AI Stylist", "画廊与拼贴画册 · AI 灵感搭配")}</span>
           <span><Icon name="sparkle" size={16} />{t("30-sec beginner AI guide", "30 秒零门槛点亮向导")}</span>
         </p>
       </div>
@@ -124,7 +124,7 @@ const faqs = [
         </div>
         <Phone screen={shots.wardrobe} alt="" width={256} eager class="hero-phone reveal" />
         <div class="float-card tags reveal" style="--delay: .32s">
-          <span class="float-title"><Icon name="sparkle" size={15} />{t("Lookbook tags ready", "手帐标签已贴好")}</span>
+          <span class="float-title"><Icon name="sparkle" size={15} />{t("Closet tags ready", "衣物标签已贴好")}</span>
           <div class="chips">
             <span class="chip chip-clay">{t("Coat", "外套")}</span>
             <span class="chip">{t("Camel", "驼色")}</span>
@@ -145,24 +145,24 @@ const faqs = [
     </div>
   </section>
 
-  <!-- ---------------------------------------------------------------- v2.0 法式水彩衣帽间全新体验 -->
+  <!-- ---------------------------------------------------------------- v2.1 微风与陪伴感小衣柜全新体验 -->
   <section class="section atelier-highlights">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">{t("New in v2.0 · Watercolor Atelier", "v2.0 温柔焕新 · 水彩穿搭手帐间")}</span>
+        <span class="eyebrow">{t("New in v2.1 · Living Breeze Closet", "v2.1 灵动焕新 · 微风与陪伴感小衣柜")}</span>
         <h2>{t("Not a cold database — a cozy dressing room full of little joys", "不做冷冰冰的表格，做一间有温度的私人衣帽间")}</h2>
-        <p>{t("Designed for outfit lovers who enjoy buying, styling, and organizing clothes—with tactile lookbook collages, a purring studio cat companion, and zero technical jargon.", "专为喜欢买衣服、搭衣服、理衣橱的你重新打磨：从水彩窗影、和纸胶带画册到零术语引导，每一次翻衣柜都像翻阅专属时尚手帐。")}</p>
+        <p>{t("Designed for outfit lovers who enjoy buying, styling, and organizing clothes—with breeze-swaying cards, handmade collage album styles, a proactive greeting cat companion, and zero technical jargon.", "专为喜欢买衣服、搭衣服、理衣橱的你用心打磨：随微风轻晃的衣架与卡贴、主动挥爪问候的陪伴猫「绒绒」，还有手作拼贴画册与零术语引导。")}</p>
       </div>
 
       <div class="hl-grid">
         <article class="hl-card atelier-card reveal">
           <div class="hl-art polaroid-box">
             <span class="hl-tape tape-rose" aria-hidden="true"></span>
-            <Picture src={ootdCards} alt={t("Watercolor OOTD fashion cards pinned with pastel washi tape", "用碎花和纸胶带拼贴的三张水彩穿搭灵感手帐卡")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
+            <Picture src={ootdCards} alt={t("Watercolor OOTD fashion cards pinned with pastel washi tape", "用碎花和纸胶带拼贴的三张水彩穿搭灵感卡")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
           </div>
           <div class="hl-body">
             <span class="chip chip-clay">{t("AI Outfit Stylist & 3D Card Flip", "AI 灵感搭配 · 自由勾选试穿")}</span>
-            <h3>{t("AI Outfit Inspiration & Moodboard Deck", "AI 穿搭灵感师 & 3D 翻牌手帐桌")}</h3>
+            <h3>{t("AI Outfit Inspiration & 3D Flip Deck", "AI 穿搭灵感师 & 3D 灵感翻牌")}</h3>
             <p>{t("Tell AI your occasion or weather to curate 2–3 cohesive looks from your closet—freely check or uncheck pieces in any combo and send them straight to AI Try-On, or flip 3D watercolor cards pinned with washi tape!", "输入约会、通勤或天气心情，AI 从你的真实衣柜搭出多套有色彩解说的灵感方案，可自由勾选/取消组合里的任意单品一键去 AI 试穿；也能玩三卡 3D 翻牌并用和纸胶带贴住心头好。")}
             </p>
           </div>
@@ -174,9 +174,9 @@ const faqs = [
             <Picture src={emptyArmoire} alt={t("Sunlit vintage cream armoire with camellia flowers and fluffy atelier cat", "洒满阳光的法式奶油衣橱、山茶花与系丝带的绒绒猫")} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 380px" formats={['avif', 'webp']} />
           </div>
           <div class="hl-body">
-            <span class="chip chip-sage">{t("Atelier Cat & Scrapbook View", "绒绒猫摸摸头 · 手帐画册双视图")}</span>
-            <h3>{t("Purring Companion “Rongrong” & Lookbook Pages", "工坊猫咪「绒绒」与和纸胶带画册")}</h3>
-            <p>{t("Switch between a clean Gallery and Washi-Tape Lookbook pages. Pet Rongrong the studio cat on her velvet cushion to hear a happy purr and a sweet styling whisper.", "支持「画廊 ↔ 手帐画册」一键切换，美衣用莫兰迪色和纸胶带错落贴在亚麻书页上；摸摸窝在软垫上的绒绒猫，还会眯眼呼噜噜给你递穿搭小便签。")}</p>
+            <span class="chip chip-sage">{t("Proactive Cat & Breeze Cards", "绒绒猫主动问候 · 微风摇曳画册")}</span>
+            <h3>{t("Companion Cat “Rongrong” & Handmade Album", "陪伴小猫「绒绒」与四款手作画册")}</h3>
+            <p>{t("Rongrong waves hello with time-of-day greetings and styling whispers without shifting a single button. Switch with a breeze page-turn between swaying Gallery cards and 4 handmade Collage Album styles.", "顶栏绒绒猫按早午晚主动挥爪问候、贴心回应你的收藏与试穿，悬浮气泡绝不挤占按钮；微风拂页即可在随风轻晃的画廊卡贴与四款手作拼贴画册间灵动切换。")}</p>
           </div>
         </article>
 
@@ -204,10 +204,10 @@ const faqs = [
     <div class="wrap">
       <div class="feature">
         <div class="feature-copy reveal">
-          <span class="eyebrow">{t("01 · Organize", "01 · 收纳手帐")}</span>
+          <span class="eyebrow">{t("01 · Organize", "01 · 轻松收纳")}</span>
           <h2>{t("Snap a photo and let AI do the tagging", "随手拍张照，吊牌与风格自动写好")}</h2>
           <p>
-            {t("Take a photo or import a batch from your album. Your styling helper recognizes category, color, season, fabric, and vibe, then tucks everything neatly into your lookbook—or tap quick 1-click category chips anytime without AI.", "拍照或从相册一次挑一叠美图，穿搭小助手会在后台悄悄认出类别、颜色、季节、材质与风格，并写好温柔的一句描述；不配 AI 也能一键点选快捷分类与色卡。")}
+            {t("Take a photo or import a batch from your album. Your styling helper recognizes category, color, season, fabric, and vibe, then tucks everything neatly into your closet—or tap quick 1-click category chips anytime without AI.", "拍照或从相册一次挑一叠美图，穿搭小助手会在后台悄悄认出类别、颜色、季节、材质与风格，并写好温柔的一句描述；不配 AI 也能一键点选快捷分类与色卡。")}
           </p>
           <ul class="checks">
             <li><Icon name="check" size={18} />{t("Assign garments to multiple categories and customize categories, styles, and storage locations", "常穿衣柜、换季收纳箱随心分区，类别、风格与存放位置都能按你的习惯命名")}</li>
@@ -334,7 +334,7 @@ const faqs = [
         <div class="trust card reveal">
           <Icon name="phone" size={26} />
           <h3>{t("Stored on this phone", "照片默认仅存本机")}</h3>
-          <p>{t("All photos, tags, and outfits stay on your device. Moving to a new phone? Export one complete ZIP package in a single tap and restore effortlessly.", "所有照片与手帐标签默认只保存在手机本地；换新手机时，一键打包成单个 ZIP 备份文件即可完整搬家。")}</p>
+          <p>{t("All photos, tags, and outfits stay on your device. Moving to a new phone? Export one complete ZIP package in a single tap and restore effortlessly.", "所有照片与衣物标签默认只保存在手机本地；换新手机时，一键打包成单个 ZIP 备份文件即可完整搬家。")}</p>
         </div>
         <div class="trust card reveal" style="--delay: .05s">
           <Icon name="key" size={26} />
@@ -370,7 +370,7 @@ const faqs = [
         <div class="section-head reveal">
           <span class="eyebrow">{t("Aesthetic & calm", "山茶豆沙粉与水彩画纸")}</span>
           <h2>{t("Gentle colors that let your clothes shine", "温柔水彩留白，让你的漂亮衣服做主角")}</h2>
-          <p>{t("Warm cotton watercolor paper paired with crisp lookbook cards, dusty camellia rose accents, and a cozy boudoir lamp dark mode for late-night outfit planning.", "温润棉浆水彩纸底色衬托纯净相纸白卡，干枯山茶玫瑰粉点亮收藏与火漆加号；夜晚自动切换柔和梳妆台夜灯模式，也能跟随手机壁纸取色。")}</p>
+          <p>{t("Warm cotton watercolor paper paired with crisp photo cards, dusty camellia rose accents, and a cozy boudoir lamp dark mode for late-night outfit planning.", "温润棉浆水彩纸底色衬托纯净相纸白卡，干枯山茶玫瑰粉点亮收藏与火漆加号；夜晚自动切换柔和梳妆台夜灯模式，也能跟随手机壁纸取色。")}</p>
         </div>
       </div>
       <div class="gallery" aria-label={t("App screenshots", "应用界面截图")}>
@@ -405,7 +405,7 @@ const faqs = [
   <section class="section updates">
     <div class="wrap updates-grid">
       <div class="section-head reveal">
-        <span class="eyebrow">{t("Release notes", "手帐更新志")}</span>
+        <span class="eyebrow">{t("Release notes", "版本更新志")}</span>
         <h2>{t("Latest updates", "持续打磨的小美好")}</h2>
         <a class="btn btn-ghost" href={`${base}changelog/`}>
           {t("Full changelog", "全部更新日志")}
@@ -461,8 +461,8 @@ const faqs = [
         <AiMark dark />
       </div>
       <div class="cta-copy">
-        <h2>{t("Move your favorite clothes into a cozy pocket lookbook.", "把一柜子心爱美衣，收进掌心水彩手帐。")}</h2>
-        <p>{t("Free, ad-free, and private on your Android phone — with Rongrong the studio cat waiting inside.", "免费无广告，私密安放在你的手机里——绒绒猫已经在衣帽间等你啦。")}</p>
+        <h2>{t("Move your favorite clothes neatly into Wardrobe.", "把一柜子心爱美衣，整整齐齐收进小衣柜。")}</h2>
+        <p>{t("A gentle breeze on the hangers — Rongrong the cat is already waving hello inside.", "微风拂过衣架，绒绒猫已经在小衣柜里向你挥爪问好啦。")}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={downloadUrl(v)} data-download>
             <Icon name="download" size={20} />
@@ -1386,11 +1386,15 @@ const faqs = [
 
   .shot {
     display: grid;
+    align-content: start;
     gap: 16px;
+    width: var(--phone-w);
+    flex: 0 0 auto;
     margin: 0;
   }
 
   .shot figcaption {
+    min-width: 0;
     display: grid;
     gap: 2px;
     padding-inline: 6px;
@@ -1403,6 +1407,8 @@ const faqs = [
   .shot figcaption span {
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: break-word;
   }
 
   .hs-progress {

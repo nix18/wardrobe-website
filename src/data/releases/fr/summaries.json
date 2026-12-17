@@ -20,5 +20,6 @@
   "1.0.9": "La création de pose restaurée à partir de photos et de traitement du visage. La génération d'images se poursuit maintenant en arrière-plan.",
   "2.0.0": "Refonte Carnet Aquarelle Camélia v2.0 : Styliste Tenues IA (sélection libre des pièces pour l’essayage IA), chat d’atelier « Rongrong », vue Carnet Washi Tape, cartes OOTD 3D et guide IA en 30 secondes.",
   "2.0.1": "Finition Camélia v2.0.1 : guide IA illustré en 30 s avec lien Zhipu corrigé, historique d’essayage paginé avec recherche, textes épurés et sous-pages harmonisées au style aquarelle Camélia.",
-  "2.0.2": "Carnet & Essayage v2.0.2 : correction du filtrage par catégorie en mode Carnet et sur les tenues multi-catégories, classification plus précise et animation instantanée « Hop~ » avec bannière de suivi au lancement d’un essayage."
+  "2.0.2": "Carnet & Essayage v2.0.2 : correction du filtrage par catégorie en mode Carnet et sur les tenues multi-catégories, classification plus précise et animation instantanée « Hop~ » avec bannière de suivi au lancement d’un essayage.",
+  "2.1.0": "Brise vivante & compagnon v2.1.0 : bulle flottante sans décalage et salutations proactives du chat Rongrong, cartes bercées par la brise et l’inclinaison, 4 styles artisanaux d’Album collage, transitions soufflées par le vent, recherche de doublons au ruban de soie et loupe en laiton, et identité Wardrobe épurée."
 }
