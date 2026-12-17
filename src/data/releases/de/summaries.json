@@ -20,5 +20,6 @@
   "1.0.9": "Restaurierte Pose-Erstellung aus Fotos und Gesichtsverarbeitung. Die Bilderzeugung setzt sich nun im Hintergrund fort.",
   "2.0.0": "Kamelien-Aquarell-Lookbook v2.0: KI-Outfit-Stylist (Outfits aus dem Schrank mit freier Einzelteil-Auswahl für KI-Anprobe), Atelierkatze „Rongrong“, Washi-Tape-Lookbook, 3D-Karten und 30-Sek.-KI-Assistent.",
   "2.0.1": "Kamelien-Feinschliff v2.0.1: Bebilderte 30-Sek.-KI-Einrichtung inkl. korrigiertem Zhipu-Link, durchsuch- und blätterbarer Anprobe-Verlauf, schlankere Texte sowie einheitliche Kamelien-Unterseiten.",
-  "2.0.2": "Lookbook & Anprobe v2.0.2: Präzise Kategorie-Filterung im Lookbook und bei Mehrkategorie-Outfits, verbesserte automatische Zuordnung sowie dynamisches „Zisch~“-Startfeedback samt Fortschrittsbanner bei der KI-Anprobe."
+  "2.0.2": "Lookbook & Anprobe v2.0.2: Präzise Kategorie-Filterung im Lookbook und bei Mehrkategorie-Outfits, verbesserte automatische Zuordnung sowie dynamisches „Zisch~“-Startfeedback samt Fortschrittsbanner bei der KI-Anprobe.",
+  "2.1.0": "Sanfte Brise & Begleitkatze v2.1.0: Schwebende Sprechblase ohne Layout-Verschiebung mit aktiver Begrüßung durch Rongrong, im Wind und bei Neigung schwingende Karten, 4 handgemachte Collage-Album-Stile, Windblätter-Übergänge, Seidenband- & Messinglupen-Duplikatprüfung sowie klares Wardrobe-Branding."
 }

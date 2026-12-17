@@ -20,5 +20,6 @@
   "1.0.9": "Restored pose creation from photos and face processing. Image generation now continues in the background.",
   "2.0.0": "Camellia Watercolor Lookbook v2.0: AI Outfit Stylist (curates multi-piece closet combos with free per-item selection for AI Try-On), purring atelier cat Rongrong, Washi-Tape Lookbook view, 3D OOTD Card Flip, and a 30-second one-paste AI setup wizard.",
   "2.0.1": "Camellia Theme Polish v2.0.1: Visual 30-sec AI setup mockups & fixed Zhipu key link, searchable & paginated Try-On History, cleaner tags & concise copy, and unified French Camellia sub-pages.",
-  "2.0.2": "Lookbook & Try-On Polish v2.0.2: Fixed Lookbook chapter grouping and multi-category filter display so the active category always leads, prevented cross-type keyword misclassification, and added instant 'Whoosh~' paper-plane sparkle launch feedback when starting a Try-On."
+  "2.0.2": "Lookbook & Try-On Polish v2.0.2: Fixed Lookbook chapter grouping and multi-category filter display so the active category always leads, prevented cross-type keyword misclassification, and added instant 'Whoosh~' paper-plane sparkle launch feedback when starting a Try-On.",
+  "2.1.0": "Living Breeze & Companion Polish v2.1.0: Zero-shift floating cat bubble with proactive greetings, breeze & tilt-reactive cards across Gallery, Try-On History, and Recent Clothesline, 4 handmade Collage Album card styles, breeze page-turn transitions, silk-ribbon & brass-loupe photo duplicate check, and clean Wardrobe branding."
 }

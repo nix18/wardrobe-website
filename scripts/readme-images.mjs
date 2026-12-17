@@ -29,7 +29,7 @@ const FONT = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif"
 const SCREENS = {
   wardrobe: ['wardrobe-light', '#FCF6F3'],
   detail: ['garment-detail', '#FFFEFC'],
-  search: ['search', '#FFFEFC'],
+  search: ['search', '#FCF6F3'],
   tryOn: ['try-on', '#FCF6F3'],
   me: ['me', '#FCF6F3'],
   drawer: ['drawer', 'drawer'],
