@@ -1,5 +1,5 @@
 // 从已验证的应用 Release 发布公开 APK，再写入站点元数据。提交并 push 后由 Pages workflow 自动部署。
-// npm run release -- 1.0.14 --source-repo nix18/clothes-app-workspace --summary "更新摘要"
+// npm run release -- 1.0.14 --source-repo nix18/wardrobe --summary "更新摘要"
 // 本地文件仍可用 --apk <file> --notes <file>；同版本替换须显式 --replace。
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'

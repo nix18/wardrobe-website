@@ -58,7 +58,7 @@ npm run test:layout
 After building the Android release APK:
 
 ```bash
-npm run release -- 1.0.14 --source-repo nix18/clothes-app-workspace --summary "Short release summary"
+npm run release -- 1.0.14 --source-repo nix18/wardrobe --summary "Short release summary"
 git add src/content/releases && git commit -m "Release v1.0.14" && git push
 ```
 

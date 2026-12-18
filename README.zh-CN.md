@@ -55,7 +55,7 @@ npm run deploy    # 仅手动重试远端部署；日常 push main 自动构建�
 应用打好正式包之后：
 
 ```bash
-npm run release -- 1.0.14 --source-repo nix18/clothes-app-workspace --summary "一句话更新摘要"
+npm run release -- 1.0.14 --source-repo nix18/wardrobe --summary "一句话更新摘要"
 git add src/content/releases && git commit -m "发布 v1.0.14" && git push
 ```
 
