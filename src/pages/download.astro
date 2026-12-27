@@ -80,6 +80,10 @@ shasum -a 256 {apkName(v)}</code></pre>
         <a class="link" href={`${base}download/history/`}>{t("Looking for an older release? View previous versions", "需要旧版本？查看历史版本")}
           <Icon name="arrow" size={16} />
         </a>
+        <div class="auto-update-note">
+          <strong>{t("Built-in auto-updates", "内置应用内自动更新")}</strong>
+          <p class="muted">{t("After installing, choose Off, 12h, 24h, 3d, or 7d under Profile › App updates. New releases verify SHA-256 and package signature automatically before installing.", "装好后可在「我的 › 自动更新」自由选择关闭 / 12h / 24h / 3d / 7d 检查频率，下载新版会自动校验 SHA-256 与官方签名后再一键安装。")}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -324,6 +328,22 @@ shasum -a 256 {apkName(v)}</code></pre>
 
   .notes {
     padding: clamp(24px, 4vw, 36px);
+  }
+
+  .auto-update-note {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    display: grid;
+    gap: 6px;
+  }
+
+  .auto-update-note p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
   }
 
   @media (max-width: 760px) {

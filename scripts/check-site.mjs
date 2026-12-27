@@ -13,6 +13,28 @@ for (const route of Object.keys(routeLocales)) {
     if (!existsSync(join(root, route, page, 'index.html'))) errors.push(`Missing ${route}/${page}/`)
   }
 }
+const latestJsonPath = join(root, 'latest.json')
+if (!existsSync(latestJsonPath)) {
+  errors.push('Missing latest.json')
+} else {
+  try {
+    const manifest = JSON.parse(readFileSync(latestJsonPath, 'utf8'))
+    if (typeof manifest.version !== 'string' || !manifest.version) errors.push('latest.json: missing version')
+    if (typeof manifest.sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(manifest.sha256)) errors.push('latest.json: invalid sha256')
+    if (typeof manifest.apkUrl !== 'string' || !manifest.apkUrl.startsWith('https://github.com/nix18/wardrobe-website/releases/download/')) {
+      errors.push('latest.json: invalid apkUrl')
+    }
+    const controlCharRe = /[\x00-\x09\x0b-\x1f]/
+    for (const lang of ['en', 'zh', 'zh-hant', 'fr', 'pt', 'es', 'de', 'ja']) {
+      if (!manifest.summaries?.[lang]) errors.push(`latest.json: missing summaries.${lang}`)
+      else if (controlCharRe.test(manifest.summaries[lang])) errors.push(`latest.json: control character in summaries.${lang}`)
+      if (!manifest.notes?.[lang]) errors.push(`latest.json: missing notes.${lang}`)
+      else if (controlCharRe.test(manifest.notes[lang])) errors.push(`latest.json: control character in notes.${lang}`)
+    }
+  } catch (err) {
+    errors.push(`latest.json: invalid JSON (${err.message})`)
+  }
+}
 for (const file of html) {
   const text=readFileSync(file,'utf8')
   const locale = routeLocales[relative(root, file).split(sep)[0]] ?? 'en'
