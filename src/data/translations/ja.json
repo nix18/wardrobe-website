@@ -429,5 +429,11 @@
   "Open TokenHub Console": "TokenHub コンソールを開く",
   "+ Create Plan Key → Copy sk-sp- / sk-tp-": "+ 専用キーを作成 → sk-sp- / sk-tp- をコピー",
   "Choose AI billing mode": "AI 課金・プラン方式を選択",
-  "Dedicated Coding / Token Plan endpoints cover interactive auto-tagging, photo dedupe & AI Stylist only (no try-on image generation; keys like sk-sp- are isolated from pay-as-you-go keys). Important: several vendors restrict Coding Plan keys to approved coding/agent tools — check your provider’s allowed-client terms first, or use Pay-as-you-go if restricted.": "Coding / Token Plan 専用口は自動タグ付け・重複チェック・AIコーデ提案のみ対応です（試着画像生成不可、sk-sp- 等の専用キーは従量キーと分離）。ご注意：一部の事業者は Coding Plan を指定の開発/Agent ツール限定としています。ご利用前に規約をご確認のうえ、制限がある場合は左の従量/無料プランをお選びください。"
+  "Dedicated Coding / Token Plan endpoints cover interactive auto-tagging, photo dedupe & AI Stylist only (no try-on image generation; keys like sk-sp- are isolated from pay-as-you-go keys). Important: several vendors restrict Coding Plan keys to approved coding/agent tools — check your provider’s allowed-client terms first, or use Pay-as-you-go if restricted.": "Coding / Token Plan 専用口は自動タグ付け・重複チェック・AIコーデ提案のみ対応です（試着画像生成不可、sk-sp- 等の専用キーは従量キーと分離）。ご注意：一部の事業者は Coding Plan を指定の開発/Agent ツール限定としています。ご利用前に規約をご確認のうえ、制限がある場合は左の従量/無料プランをお選びください。",
+  "In-app update checks": "アプリ内自動アップデート確認",
+  "When automatic update checks are enabled in the Android app (configurable as Off, 12h, 24h, 3d, or 7d), Wardrobe requests only public release metadata from this website (latest.json) or GitHub Releases. No personal information, wardrobe items, or AI keys are sent. Checks never run before you accept the privacy policy, and you can switch auto-check Off anytime under Profile › App updates.": "Android アプリで自動アップデート確認を有効にしている場合（オフ / 12h / 24h / 3d / 7d を選択可能）、本公式サイト（latest.json）または GitHub Releases の公開バージョン情報のみを取得します。個人情報・服の写真・AI キーは一切送信されません。プライバシーポリシーへの同意前には通信せず、「マイページ › 自動アップデート」からいつでもオフにできます。",
+  "Built-in auto-updates": "アプリ内自動アップデート搭載",
+  "After installing, choose Off, 12h, 24h, 3d, or 7d under Profile › App updates. New releases verify SHA-256 and package signature automatically before installing.": "インストール後は「マイページ › 自動アップデート」からオフ / 12h / 24h / 3d / 7d を選択できます。新バージョンは SHA-256 と公式署名を自動検証してからインストールできます。",
+  "In-app auto-updates": "アプリ内自動アップデート",
+  "Choose Off, 12h, 24h, 3d, or 7d check intervals with automatic SHA-256 & signature verification before installing.": "オフ / 12h / 24h / 3d / 7d の確認間隔に対応し、オフライン時は通知せず、SHA-256 と公式署名を自動検証して安全に更新できます。"
 }

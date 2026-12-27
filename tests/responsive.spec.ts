@@ -137,6 +137,22 @@ test.describe('desktop pages', () => {
     await fitsViewport(page)
   })
 
+  test('latest.json update manifest is served with valid schema and 8-locale summaries/notes', async ({ request }) => {
+    const response = await request.get('latest.json')
+    expect(response.status()).toBe(200)
+    const manifest = await response.json()
+    expect(manifest.version).toMatch(/^\d+\.\d+\.\d+(?:-r\d+)?$/)
+    expect(manifest.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(manifest.size).toBeGreaterThan(1024)
+    expect(manifest.sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(manifest.apkUrl).toBe(`https://github.com/nix18/wardrobe-website/releases/download/v${manifest.version}/wardrobe-${manifest.version}.apk`)
+    expect(manifest.releaseUrl).toBe(`https://github.com/nix18/wardrobe-website/releases/tag/v${manifest.version}`)
+    for (const lang of ['en', 'zh', 'zh-hant', 'fr', 'pt', 'es', 'de', 'ja']) {
+      expect(manifest.summaries[lang], `summaries.${lang}`).toBeTruthy()
+      expect(manifest.notes[lang], `notes.${lang}`).toBeTruthy()
+    }
+  })
+
   for (const [width, height] of [
     [1536, 720],
     [1366, 660],
